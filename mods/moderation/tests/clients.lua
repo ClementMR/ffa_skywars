@@ -15,7 +15,7 @@ M.observe_client("Client1", {version_string="5.10.0[1]", protocol_version=44}, t
 assert(M.client_counts()[version] == 5 and M.client_counts()["5.10.0[1]"] == 1)
 assert(M.clients.Client1.versions[version] == 42)
 assert(M.observe_client("Missing", {}).version == "")
-local command = core.registered_chatcommands.ffa_clients.func
+local command = core.registered_chatcommands.clients.func
 local _, result = command("Test", "contains [")
 assert(result:find("Client1", 1, true))
 local _, online = command("Test", "online")

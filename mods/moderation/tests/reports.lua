@@ -2,7 +2,7 @@ local M = moderation
 local get, has, clock = core.get_player_by_name, M.has, M.now
 local now = os.time()
 M.now = function() return now end
-M.has = function(name, priv) return name == "Manager" and priv == "ffa_manager" end
+M.has = function(name, priv) return name == "Manager" and priv == "moderation_manager" end
 rawset(core, "get_player_by_name", function()
 	return {get_meta=function() return {get_string=function() return "" end} end}
 end)

@@ -9,7 +9,7 @@ local auth, after = core.get_auth_handler, core.after
 local users, timers = {Existing=true}, {}
 rawset(core, "get_auth_handler", function() return {get_auth=function(n) return users[n] end} end)
 rawset(core, "after", function(_, f) timers[#timers+1] = f end)
-local manage = core.registered_chatcommands.ffa_iplimit.func
+local manage = core.registered_chatcommands.iplimit.func
 local key = "accounts:" .. M.ip_key(ip)
 M.write(key)
 for i = 1, 5 do assert(not M.ip_prejoin("New" .. i, ip)) end

@@ -11,7 +11,7 @@ local checks = {}
 M.motion = states
 
 function M.movement_check(kind, check, only_alert)
-	local mode = core.settings:get("ffa_mod_" .. kind) or "observe"
+	local mode = core.settings:get("moderation_" .. kind) or "observe"
 	if mode ~= "off" then
 		checks[#checks+1] = {kind=kind, test=check, mode=only_alert and "observe" or mode}
 	end
@@ -83,7 +83,7 @@ local function respond(p, state, check, detail, frame)
 	M.alert(name, S("@1 • @2 • RTT @3 ms", kind, detail, math.floor(frame.rtt*1000)))
 	if frame.dy < -.05 or frame.env.inside then return end
 	if check.mode == "kick" then
-		M.sanction(name, "kick", "FFA", S("Repeated unusual movement (@1).", kind), kind)
+		M.sanction(name, "kick", "Server", S("Repeated unusual movement (@1).", kind), kind)
 		M.grace(p)
 	elseif check.mode == "return" and state.safe then
 		local env = M.surround(state.safe, frame.box)

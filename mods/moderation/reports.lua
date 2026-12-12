@@ -55,17 +55,17 @@ local function report(author, param)
 	M.write("report_seq", id)
 	M.write("report:" .. id, item)
 	remember(item)
-	M.notify(S("Report #@1 about @2. See /ffa_reports.", id, target))
+	M.notify(S("Report #@1 about @2. See /reports.", id, target))
 	return true, S("Report #@1 sent to staff.", id)
 end
 
 function M.handle_report(name, id, action, note)
 	local item = reports[id]
-	if not M.has(name, "ffa_manager") or not item or item.closed
+	if not M.has(name, "moderation_manager") or not item or item.closed
 			or not M.visible(item.target) or not M.visible(item.author) then return false end
 	if action == "claim" and not item.owner then
 		item.owner, item.taken = name, M.now()
-	elseif action == "close" and (item.owner == name or M.has(name, "ffa_config")) and M.reason(note) then
+	elseif action == "close" and (item.owner == name or M.has(name, "moderation_config")) and M.reason(note) then
 		item.closed, item.by, item.note = M.now(), name, note
 		pending[pair(item.author, item.target)] = nil
 	else
@@ -86,8 +86,8 @@ core.register_chatcommand("report", {
 	description=S("Report a player privately to staff"),
 	func=report,
 })
-core.register_chatcommand("ffa_reports", {
-	privs={ffa_manager=true},
+core.register_chatcommand("reports", {
+	privs={moderation_manager=true},
 	params="[list|closed] [page] | claim <id> | close <id> <reason>",
 	description=S("Manage reports"),
 	func=function(name, param)

@@ -8,7 +8,7 @@ local function known(name)
 end
 
 local function show(viewer, state, reveal)
-	if not M.has(viewer, "ffa_manager") then return end
+	if not M.has(viewer, "moderation_manager") then return end
 	if state.target and not known(state.target) then state.target = nil end
 	sequence = sequence + 1
 	state.key = "moderation:desk_" .. sequence
@@ -32,9 +32,9 @@ local function validate(viewer, state, action)
 		local item = M.reports[action.id]
 		return state.tab == 5 and item and item.target == target and not item.closed and M.visible(item.author)
 			and ((kind == "claim" and not item.owner) or (kind == "close" and M.reason(action.reason)
-			and (item.owner == viewer or M.has(viewer, "ffa_config"))))
+			and (item.owner == viewer or M.has(viewer, "moderation_config"))))
 	end
-	if state.tab == 5 or not M.has(viewer, "ffa_sanction") or not M.reason(action.reason) then return false end
+	if state.tab == 5 or not M.has(viewer, "moderation_sanction") or not M.reason(action.reason) then return false end
 	if kind == "revoke" then
 		local item = M.history(target)[action.id]
 		return item and not item.revoked
@@ -77,7 +77,7 @@ end
 function M.confirm_revoke(viewer, target, id, reason)
 	local state = {target=target, tab=2, page=1, filter="", session=M.online[target]}
 	local action = {kind="revoke", label=S("Correct"), reason=reason, id=id}
-	if not M.has(viewer, "ffa_manager") or not validate(viewer, state, action) then return false end
+	if not M.has(viewer, "moderation_manager") or not validate(viewer, state, action) then return false end
 	state.pending = action
 	show(viewer, state)
 	return true
@@ -94,9 +94,9 @@ function M.receive_dashboard(player, formname, fields)
 	if not state or state.key ~= formname then return true end
 	-- Each rendered form is single use, including a rejected confirmation.
 	views[viewer] = nil
-	if fields.quit or not M.has(viewer, "ffa_manager") then return true end
+	if fields.quit or not M.has(viewer, "moderation_manager") then return true end
 	if state.expires <= M.now() then
-		core.chat_send_player(viewer, S("Form expired. Run /ffa_mod again."))
+		core.chat_send_player(viewer, S("Form expired. Run /mod again."))
 		return true
 	end
 	if state.pending then
@@ -123,7 +123,7 @@ function M.receive_dashboard(player, formname, fields)
 			state.pending = action
 		end
 	elseif fields.reveal then
-		reveal = not state.revealed and valid_target(state) and M.has(viewer, "ffa_ip")
+		reveal = not state.revealed and valid_target(state) and M.has(viewer, "moderation_ip")
 	elseif fields.find or fields.key_enter_field == "search" then
 		local filter = fields.search or ""
 		if #filter <= 32 and not filter:find("%c") then state.filter, state.page = filter:lower(), 1 end
@@ -143,8 +143,8 @@ end
 
 core.register_on_player_receive_fields(M.receive_dashboard)
 core.register_on_leaveplayer(function(p) views[p:get_player_name()] = nil end)
-core.register_chatcommand("ffa_mod", {
-	privs={ffa_manager=true}, params="[player]", description=S("Open the moderation dashboard"),
+core.register_chatcommand("mod", {
+	privs={moderation_manager=true}, params="[player]", description=S("Open the moderation dashboard"),
 	func=function(viewer, param)
 		if param ~= "" and (not param:match("^[%w_-]+$") or not known(param)) then
 			return false, S("Account unavailable.")

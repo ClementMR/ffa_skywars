@@ -5,7 +5,7 @@ $runner = New-Item -ItemType Directory -Path "$world/worldmods/ffa_test"
 if ($Xban2) { Copy-Item -LiteralPath $Xban2 -Destination "$world/worldmods/xban2" -Recurse }
 Set-Content "$world/world.mt" "gameid = ffa_skywars`nbackend = sqlite3`nauth_backend = sqlite3`nplayer_backend = sqlite3`nmod_storage_backend = sqlite3"
 Set-Content "$world/test.conf" "bind_address = 127.0.0.1`nserver_announce = false`nport = 39874`nmg_name = singlenode"
-if ($Http) { Add-Content "$world/test.conf" "secure.http_mods = moderation`nffa_test_http = true" }
+if ($Http) { Add-Content "$world/test.conf" "secure.http_mods = moderation`nmoderation_test_http = true" }
 Set-Content "$runner/mod.conf" "name = ffa_test`ndepends = skywars, moderation"
 @'
 local dir = core.get_modpath("moderation") .. "/tests/"

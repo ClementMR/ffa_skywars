@@ -55,7 +55,8 @@ local function is_admin(name)
 end
 
 local function is_manager(name)
-	return core.get_player_privs(name).ffa_manager
+	local privs = core.get_player_privs(name)
+	return privs.ffa_manager or privs.moderation_manager
 end
 
 local admin_color = "#D10000"

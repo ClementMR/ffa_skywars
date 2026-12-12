@@ -28,9 +28,9 @@ end
 
 if M.enabled("names", false) then core.register_on_prejoinplayer(M.names_prejoin) end
 
-core.register_chatcommand("ffa_names", {
+core.register_chatcommand("names", {
 	params = "check <player> | audit [page]",
-	privs = {ffa_manager=true},
+	privs = {moderation_manager=true},
 	description = S("Check names before enabling the filter"),
 	func = function(_, param)
 		local name = param:match("^check ([%w_-]+)$")

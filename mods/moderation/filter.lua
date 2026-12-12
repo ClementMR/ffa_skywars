@@ -66,7 +66,7 @@ local function compact(s)
 end
 
 local dict = assert(M.json(M.path .. "/words.json"))
-local local_rules = M.json(core.get_worldpath() .. "/ffa_words.json") or {}
+local local_rules = M.json(core.get_worldpath() .. "/moderation_words.json") or {}
 local words, fuzzy, contains, ambiguous, allowed = {}, {}, {}, {}, {}
 local longest = 0
 local function index(list, target, lang)
@@ -117,8 +117,8 @@ function M.filter(text, scope)
 	return suspect
 end
 
-core.register_chatcommand("ffa_filter", {
-	privs = {ffa_manager=true},
+core.register_chatcommand("filter", {
+	privs = {moderation_manager=true},
 	params = "chat|name <text>",
 	description = S("Test a rule without sanctions"),
 	func = function(_, param)

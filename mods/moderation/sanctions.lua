@@ -1,7 +1,7 @@
 local M = moderation
 local S = M.S
-core.register_privilege("ffa_sanction", {
-	description=S("Apply and correct FFA sanctions"),
+core.register_privilege("moderation_sanction", {
+	description=S("Apply and correct moderation sanctions"),
 	give_to_admin=true, give_to_singleplayer=false,
 })
 
@@ -13,7 +13,7 @@ end
 function M.notify(message)
 	for _, p in ipairs(core.get_connected_players()) do
 		local name = p:get_player_name()
-		if M.has(name, "ffa_manager") then core.chat_send_player(name, message) end
+		if M.has(name, "moderation_manager") then core.chat_send_player(name, message) end
 	end
 end
 
@@ -93,9 +93,9 @@ function M.ban_check(name)
 end
 core.register_on_prejoinplayer(M.ban_check)
 
-core.register_chatcommand("ffa_revoke", {
+core.register_chatcommand("unsanction", {
 	params = "<player> <id> <reason>",
-	privs = {ffa_manager=true, ffa_sanction=true},
+	privs = {moderation_manager=true, moderation_sanction=true},
 	description = S("Correct a single local sanction"),
 	func = function(author, param)
 		local name, id, reason = param:match("^(%S+) (%d+) (.+)$")

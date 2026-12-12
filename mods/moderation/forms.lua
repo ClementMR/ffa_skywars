@@ -37,7 +37,7 @@ end
 
 local function actions(spec, viewer, state)
 	local reports = state.tab == 5
-	if not reports and not M.has(viewer, "ffa_sanction") then
+	if not reports and not M.has(viewer, "moderation_sanction") then
 		spec[#spec+1] = "label[4.04,7.44;" .. F(S("Read only")) .. "]"
 		return
 	end
@@ -87,7 +87,7 @@ function M.dashboard_form(viewer, state, reveal)
 	else
 		local status = M.online[state.target] and S("online") or S("offline")
 		spec[#spec+1] = "label[4.04,1.64;" .. F(state.target .. " • " .. status) .. "]"
-		if M.has(viewer, "ffa_ip") and M.online[state.target] then
+		if M.has(viewer, "moderation_ip") and M.online[state.target] then
 			spec[#spec+1] = button(9.63,1.32,1.28,"reveal",reveal and S("Hide") or S("IP"))
 		end
 		local detail = M.profile(viewer, state, reveal)

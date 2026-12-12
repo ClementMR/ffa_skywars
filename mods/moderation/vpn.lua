@@ -1,7 +1,7 @@
 local M = moderation
 local S = M.S
-local key = core.settings:get("ffa_mod_vpn_key") or ""
-local mode = core.settings:get("ffa_mod_vpn") or "off"
+local key = core.settings:get("moderation_vpn_key") or ""
+local mode = core.settings:get("moderation_vpn") or "off"
 local ttl = M.number("vpn_ttl", 3600, 60, 86400)
 local timeout = M.number("vpn_timeout", 5, 1, 15)
 local quota = M.number("vpn_quota", 900, 1, 1000)
@@ -36,7 +36,7 @@ local function apply(name, session, ip, result, policy)
 	session.vpn = result or S("unavailable")
 	if result ~= "VPN" and result ~= "proxy" then return end
 	if policy == "kick" then
-		M.sanction(name, "kick", "FFA", S("VPN or proxy connection denied. Contact staff."), "vpn")
+		M.sanction(name, "kick", "Server", S("VPN or proxy connection denied. Contact staff."), "vpn")
 	else
 		M.alert(name, S("Flagged address (@1), review required.", result))
 	end

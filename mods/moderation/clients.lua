@@ -84,7 +84,7 @@ local function query(_, param)
 				count = count + 1
 			end
 		end
-		return true, S("@1 accounts scanned. See /ffa_clients online.", count)
+		return true, S("@1 accounts scanned. See /clients online.", count)
 	elseif (cmd == "contains" or cmd == "exact" or cmd == "player") and arg ~= "" then
 		local value, n = arg:match("^(.-) #(%d+)$")
 		arg, page = value or arg, n or page
@@ -99,13 +99,13 @@ local function query(_, param)
 			end
 		end
 	else
-		return false, S("See /help ffa_clients.")
+		return false, S("See /help clients.")
 	end
 	return M.page(rows, page)
 end
 
-core.register_chatcommand("ffa_clients", {
-	privs={ffa_manager=true},
+core.register_chatcommand("clients", {
+	privs={moderation_manager=true},
 	params="scan [player] | stats [page] | online [page] | contains <text> | exact <version> | player <player>",
 	description=S("Reported versions and protocols by account"),
 	func=query,

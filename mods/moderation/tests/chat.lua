@@ -4,7 +4,7 @@ local all, tell, privs = core.chat_send_all, core.chat_send_player, core.get_pla
 local check = core.check_player_privs
 rawset(core, "chat_send_all", function(text) sent[#sent+1] = core.strip_colors(text) end)
 rawset(core, "chat_send_player", function(_, text) private[#private+1] = text end)
-rawset(core, "get_player_privs", function(n) return {creative=n=="Adm", ffa_manager=n=="Mgr"} end)
+rawset(core, "get_player_privs", function(n) return {creative=n=="Adm", moderation_manager=n=="Mgr"} end)
 rawset(core, "check_player_privs", function(n) return n ~= "NoVoice" end)
 local now = 1000000
 M.now = function() return now end

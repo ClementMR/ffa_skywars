@@ -77,7 +77,7 @@ function M.profile(viewer, state, reveal)
 	local session, record = M.online[name], M.clients[name] or {}
 	local info = session and core.get_player_information(name)
 	local lines = {}
-	if reveal and M.has(viewer, "ffa_ip") then
+	if reveal and M.has(viewer, "moderation_ip") then
 		lines[#lines+1] = network(name, info)
 		core.log("action", "[moderation] " .. viewer .. " view_ip " .. name)
 	end

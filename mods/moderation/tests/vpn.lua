@@ -38,7 +38,7 @@ M.vpn_checker(send, "alert", yes)("B", ip)
 reply(response(true, false))
 M.vpn_checker(send, "kick", function() return false end)("A", ip)
 assert(kicks == 2 and sent == 4 and M.online.B.alerts)
-assert(M.http_available == core.settings:get_bool("ffa_test_http", false))
+assert(M.http_available == core.settings:get_bool("moderation_test_http", false))
 M.online.A, M.online.B = nil, nil
 rawset(core, "get_player_information", info)
 M.sanction, M.now = sanction, clock

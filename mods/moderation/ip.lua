@@ -1,8 +1,8 @@
 local M = moderation
 local S = M.S
 for priv, description in pairs({
-	ffa_config = S("Configure moderation"),
-	ffa_ip = S("View addresses and linked accounts"),
+	moderation_config = S("Configure moderation"),
+	moderation_ip = S("View addresses and linked accounts"),
 }) do
 	core.register_privilege(priv, {description=description, give_to_admin=true, give_to_singleplayer=false})
 end
@@ -122,8 +122,8 @@ local function number(s)
 	if n and n >= 1 and n <= 10000 and n == math.floor(n) then return n end
 end
 
-core.register_chatcommand("ffa_iplimit", {
-	privs = {ffa_config=true, ffa_ip=true},
+core.register_chatcommand("iplimit", {
+	privs = {moderation_config=true, moderation_ip=true},
 	params = "status | on | off | set <n> | allow <ip> <n|unlimited> | remove <ip> | check <ip> | reset",
 	description = S("New account limit per IP"),
 	func = function(name, param)
@@ -146,7 +146,7 @@ core.register_chatcommand("ffa_iplimit", {
 			return true, S("@1 accounts, @2 reservations, limit @3", count(M.read("accounts:" .. key, {})),
 				count(pending[key] or {}), M.read("limit:" .. key, limit))
 		elseif param ~= "status" then
-			return false, S("Invalid arguments. See /help ffa_iplimit.")
+			return false, S("Invalid arguments. See /help iplimit.")
 		end
 		if cmd ~= "status" then core.log("action", "[moderation] " .. name .. " iplimit " .. cmd) end
 		local mode, limit = config()

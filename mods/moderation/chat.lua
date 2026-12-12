@@ -22,7 +22,7 @@ local function offense(name, rule)
 			count = count + 1
 		end
 	end
-	return M.sanction(name, count >= strikes and "ban" or "kick", "FFA",
+	return M.sanction(name, count >= strikes and "ban" or "kick", "Server",
 		S("Disallowed content (@1/@2)", count, strikes), "chat/" .. rule, suspension)
 end
 
@@ -43,13 +43,13 @@ local function spam(name, text)
 	end
 	if same >= repeats then
 		M.write(key)
-		M.sanction(name, "kick", "FFA", S("Message repeated too often."), "repeat")
+		M.sanction(name, "kick", "Server", S("Message repeated too often."), "repeat")
 		return true
 	end
 	local limited = total >= rate
 	if limited and warned then
 		M.write(key)
-		M.sanction(name, "mute", "FFA", S("Too many messages."), "rate", mute)
+		M.sanction(name, "mute", "Server", S("Too many messages."), "rate", mute)
 		return true
 	end
 	recent[#recent + 1] = {hash=hash, at=now, limited=limited}

@@ -1,7 +1,7 @@
 local M = moderation
 local S = M.S
 local rules, edits = nil, M.read("blacklist", {})
-local mode = core.settings:get("ffa_mod_blacklist") or "kick"
+local mode = core.settings:get("moderation_blacklist") or "kick"
 local profile_delay = M.number("profile_delay", 5, 2, 30)
 
 function M.alert(name, message)
@@ -88,7 +88,7 @@ function M.check_headless(name, session, policy)
 		local detail = S("@1 profile: version @2, protocol @3, formspec @4",
 			profile.name, profile.version, profile.protocol, profile.formspec)
 		if no_window and policy == "kick" then
-			M.sanction(name, "kick", "FFA", S("Disallowed automated client profile. Use an official client."),
+			M.sanction(name, "kick", "Server", S("Disallowed automated client profile. Use an official client."),
 				"client/" .. profile.name)
 		else
 			M.alert(name, detail .. (no_window and S(" (no window information)") or S(" (window reported)")))
@@ -102,7 +102,7 @@ core.register_on_joinplayer(function(player)
 	if not session or mode == "off" then return end
 	local action, match = M.classify(session.version)
 	if action == "kick" and mode == "kick" then
-		M.sanction(name, "kick", "FFA", S("Disallowed version (@1). Use an official client.", match), "client")
+		M.sanction(name, "kick", "Server", S("Disallowed version (@1). Use an official client.", match), "client")
 	elseif action then
 		M.alert(name, S("Review the reported version (@1).", match))
 	else
@@ -128,7 +128,7 @@ local function command(author, param)
 		if rules then rows[#rows+1] = S("Headless client profile: @1", rules.headless.name) end
 		return M.page(rows, arg)
 	end
-	if not M.has(author, "ffa_config") then return false, S("Requires ffa_config.") end
+	if not M.has(author, "moderation_config") then return false, S("Requires moderation_config.") end
 	if cmd == "reload" and arg == "" then
 		if not reload() then return false, S("File rejected. Previous list retained.") end
 	elseif cmd == "remove" and valid(arg) then
@@ -138,15 +138,15 @@ local function command(author, param)
 		if not valid(v) or not valid(label) then return false, S("Version and label required.") end
 		edits[v] = label
 	else
-		return false, S("See /help ffa_blacklist.")
+		return false, S("See /help blacklist.")
 	end
 	M.write("blacklist", edits)
 	core.log("action", "[moderation] " .. author .. " blacklist " .. cmd)
 	return true, S("List updated.")
 end
 
-core.register_chatcommand("ffa_blacklist", {
-	privs={ffa_manager=true},
+core.register_chatcommand("blacklist", {
+	privs={moderation_manager=true},
 	params="list [page] | check <version> | add <version> <label> | remove <version> | reload",
 	description=S("Review or edit disallowed builds"),
 	func=command,

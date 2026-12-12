@@ -1,10 +1,17 @@
 local M = moderation
+local commands = {"mod", "filter", "names", "iplimit", "clients", "blacklist", "reports", "report", "unsanction"}
+for _, cmd in ipairs(commands) do
+	assert(core.registered_chatcommands[cmd].mod_origin == "moderation", cmd)
+end
+assert(core.registered_chatcommands.revoke.mod_origin ~= "moderation")
+assert(core.registered_chatcommands.mod.privs.moderation_manager)
+assert(core.registered_chatcommands.unsanction.privs.moderation_sanction)
 local mock = {}
 local function stub(k, value)
 	mock[k] = core[k]
 	rawset(core, k, value)
 end
-local permissions = {ffa_manager=true, ffa_sanction=true}
+local permissions = {moderation_manager=true, moderation_sanction=true}
 local current, spec, now = "", "", 1000
 local old_clock, old_has = M.now, M.has
 M.now = function() return now end
@@ -27,7 +34,7 @@ end)
 local function send(fields, key)
 	assert(M.receive_dashboard(viewer, key or current, fields))
 end
-local open = core.registered_chatcommands.ffa_mod.func
+local open = core.registered_chatcommands.mod.func
 M.write("sanctions:Sample")
 M.observe_client("Sample", {version_string=ver}, true)
 assert(not open("Manager", "Invisible"))
@@ -51,7 +58,7 @@ local _, public = core.registered_chatcommands.info.func("Manager", "Sample")
 assert(not public:find(ip, 1, true))
 send({reveal=true})
 assert(not spec:find(ip, 1, true))
-permissions.ffa_ip = true
+permissions.moderation_ip = true
 send({reveal=true})
 assert(spec:find(ip, 1, true))
 send({find=true, search="Offline"})
@@ -63,10 +70,10 @@ send(fields)
 assert(spec:find(core.formspec_escape(reason), 1, true))
 send({confirm=true}, stale)
 assert(not M.active("Sample", "mute"))
-permissions.ffa_sanction = false
+permissions.moderation_sanction = false
 send({confirm=true})
 assert(not M.active("Sample", "mute"))
-permissions.ffa_sanction = true
+permissions.moderation_sanction = true
 send(fields)
 players.Sample, M.online.Sample = nil, nil
 send({confirm=true})
@@ -90,7 +97,7 @@ send({revoke=true, id="1", reason="Correction"})
 send({confirm=true})
 assert(not M.active("Sample", "mute") and M.history("Sample")[1].revoked)
 M.sanction("Sample", "warn", "Manager", "Test", "staff")
-assert(core.registered_chatcommands.ffa_revoke.func("Manager", "Sample 2 note"))
+assert(core.registered_chatcommands.unsanction.func("Manager", "Sample 2 note"))
 assert(not M.history("Sample")[2].revoked)
 send({confirm=true})
 assert(M.history("Sample")[2].revoked)
@@ -102,7 +109,7 @@ send({confirm=true}, ticket)
 send({confirm=true}, ticket)
 assert(kicks == 1)
 send(fields)
-permissions.ffa_manager = false
+permissions.moderation_manager = false
 send({confirm=true})
 assert(#M.history("Sample") == 3)
 M.online.Sample = nil

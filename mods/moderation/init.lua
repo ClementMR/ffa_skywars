@@ -8,6 +8,12 @@ moderation = {
 }
 
 local M = moderation
+core.register_privilege("moderation_manager", {
+	description = M.S("View moderation records and manage reports"),
+	give_to_admin = true,
+	give_to_singleplayer = true,
+})
+
 function M.keys()
 	return storage:get_keys()
 end
@@ -31,12 +37,12 @@ function M.json(file)
 end
 
 function M.number(key, default, min, max)
-	local n = tonumber(core.settings:get("ffa_mod_" .. key))
+	local n = tonumber(core.settings:get("moderation_" .. key))
 	return n and n >= min and n <= max and n or default
 end
 
 function M.enabled(key, default)
-	return core.settings:get_bool("ffa_mod_" .. key, default)
+	return core.settings:get_bool("moderation_" .. key, default)
 end
 
 function M.has(name, priv)
@@ -45,7 +51,7 @@ end
 
 function M.csv(key, default)
 	local result = {}
-	for value in (core.settings:get("ffa_mod_" .. key) or default or ""):gmatch("[^,%s]+") do
+	for value in (core.settings:get("moderation_" .. key) or default or ""):gmatch("[^,%s]+") do
 		result[value] = true
 	end
 	return result

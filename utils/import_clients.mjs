@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs"
 import { execFileSync } from "node:child_process"
 import { join } from "node:path"
 
-const [, , source, output = "mods/ffa_moderation/clients.json"] = process.argv
+const [, , source, output = "mods/moderation/clients.json"] = process.argv
 if (!source) throw Error("Usage: node utils/import_clients.mjs <beowulf> [output]")
 const git = (...args) => execFileSync("git", ["-C", source, ...args], {encoding:"utf8"}).trim()
 const revision = git("rev-parse", "HEAD")

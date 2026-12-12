@@ -1,5 +1,5 @@
 -- Disposable loopback world only. Two real clients, deterministic server-side impacts.
-local M = ffa_moderation
+local M = moderation
 local function pass(step) core.log("action", "PASS " .. step) end
 local ready, running
 local spawn = vector.new(0, 10.5, 0)

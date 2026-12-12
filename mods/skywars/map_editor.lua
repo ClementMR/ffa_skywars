@@ -245,7 +245,7 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 				elseif fields["go_" .. key] then
 					local pos = map[key]
 					if pos then
-						ffa_moderation.grace(player)
+						moderation.grace(player)
 						player:set_pos(pos)
 					end
 				elseif fields["clear_" .. key] then
@@ -258,7 +258,7 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 					skywars.set_spawn(map_id, index, player:get_pos())
 					editor_message(player, S("Spawn @1 saved.", index))
 				elseif fields["go_spawn_" .. index] then
-					ffa_moderation.grace(player)
+					moderation.grace(player)
 					player:set_pos(spawn)
 				elseif fields["delete_spawn_" .. index] then
 					skywars.delete_spawn(map_id, index)

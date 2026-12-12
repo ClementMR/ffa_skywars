@@ -5,7 +5,7 @@ $world = Join-Path ([IO.Path]::GetTempPath()) ("ffa-match-" + [guid]::NewGuid())
 $runner = New-Item -ItemType Directory -Path "$world/worldmods/ffa_match"
 Write-Output $world
 Set-Content "$world/world.mt" "gameid = ffa_skywars`nbackend = sqlite3`nauth_backend = sqlite3`nplayer_backend = sqlite3`nmod_storage_backend = sqlite3"
-Set-Content "$runner/mod.conf" "name = ffa_match`ndepends = skywars, ffa_moderation, throwables, ffa_timers, sprint"
+Set-Content "$runner/mod.conf" "name = ffa_match`ndepends = skywars, moderation, throwables, ffa_timers, sprint"
 Copy-Item -LiteralPath 'utils/test_moderation_pvp.lua' -Destination "$runner/init.lua"
 @'
 bind_address = 127.0.0.1

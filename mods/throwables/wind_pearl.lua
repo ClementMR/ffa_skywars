@@ -34,7 +34,7 @@ throwables.register_projectile("throwables:thrown_wind_pearl", {
 					local direction = vector.normalize(vector.subtract(target, center))
 					local velocity = vector.multiply(direction, strength * (1 - distance / radius))
 					velocity.y = math.max(0, velocity.y) + lift
-					if player and core.global_exists("ffa_moderation") then ffa_moderation.grace(object) end
+					if player and core.global_exists("moderation") then moderation.grace(object) end
 					object:add_velocity(velocity)
 				end
 			end

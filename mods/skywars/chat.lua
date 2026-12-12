@@ -64,7 +64,7 @@ local player_color = "#00D100"
 
 local leave_message = core.send_leave_message
 core.send_leave_message = function(name, timed_out)
-	if ffa_moderation.visible(name) then leave_message(name, timed_out) end
+	if moderation.visible(name) then leave_message(name, timed_out) end
 end
 
 local status = core.get_server_status
@@ -74,7 +74,7 @@ core.get_server_status = function(name, joined)
 	local visible, hidden = {}, false
 	for _, player in ipairs(core.get_connected_players()) do
 		local other = player:get_player_name()
-		if ffa_moderation.visible(other) then visible[#visible+1] = other else hidden = true end
+		if moderation.visible(other) then visible[#visible+1] = other else hidden = true end
 	end
 	if hidden then return S("Online players: @1", table.concat(visible, ", ")) end
 	return message
@@ -82,7 +82,7 @@ end
 
 core.send_join_message = function(name)
 	core.after(0.1, function()
-		if not core.get_player_by_name(name) or not ffa_moderation.visible(name) then
+		if not core.get_player_by_name(name) or not moderation.visible(name) then
 			return
 		end
 
@@ -112,7 +112,7 @@ end
 
 function skywars.chat_message(name, message)
 	if message:sub(1, 1) == "/" then return false end
-	if ffa_moderation.block_chat(name, message) then return true end
+	if moderation.block_chat(name, message) then return true end
 	if is_admin(name) then
 		core.chat_send_all(C(admin_color, "[Admin] ") .. core.format_chat_message(name, message))
 		return true

@@ -32,7 +32,7 @@ core.register_chatcommand("info", {
 	privs = {ffa_manager=true},
 	func = function(name, param)
 		local player = core.get_player_by_name(param)
-		if player and ffa_moderation.visible(param) then
+		if player and moderation.visible(param) then
 			local player_info = core.get_player_information(param) or {}
 			local output = {}
 			for _, key in ipairs({"version_string", "protocol_version", "formspec_version",
@@ -59,7 +59,7 @@ core.register_chatcommand("hp", {
 
 		if args[1] == "get" and args[2] ~= nil then
 			local player = core.get_player_by_name(args[2])
-			if player and ffa_moderation.visible(args[2]) then
+			if player and moderation.visible(args[2]) then
 				return true, string.format("Health points of %s : %d", args[2], player:get_hp())
 			else
 				return false, "This player is not online."
@@ -67,7 +67,7 @@ core.register_chatcommand("hp", {
 
 		elseif args[1] == "set" and args[2] ~= nil and args[3] ~= nil then
 			local player = core.get_player_by_name(args[2])
-			if player and ffa_moderation.visible(args[2]) then
+			if player and moderation.visible(args[2]) then
 				local value = tonumber(args[3])
 				if value then
 					player:set_hp(value)
@@ -103,7 +103,7 @@ core.register_chatcommand("notice", {
 			return false, S("Invalid usage, see /help notice.")
 		end
 
-		if not core.get_player_by_name(sendto) or not ffa_moderation.visible(sendto) then
+		if not core.get_player_by_name(sendto) or not moderation.visible(sendto) then
 			return false, ("The player %s is not online."):format(sendto)
 		end
 

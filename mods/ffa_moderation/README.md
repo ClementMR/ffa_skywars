@@ -45,3 +45,24 @@ comptes légitimes dans ffa_mod_name_allow, séparés par des virgules, casse ex
 Compléter ffa_mod_reserved si besoin. Passer ffa_mod_names à true et redémarrer.
 Le refus en préconnexion s’applique aussi aux anciens comptes, sans annonce ni point.
 Les imitations sont limitées aux noms réservés normalisés et suffixes numériques.
+
+## Inscriptions
+
+Limite active de cinq inscriptions distinctes par adresse IPv4 ou IPv6 complète.
+Les IPv4 mappées en IPv6 comptent comme IPv4. Les comptes existants passent toujours,
+même avec une autre IP. Aucun rattrapage pour les inscriptions antérieures ou faites
+pendant la désactivation. L’adresse de création est indexée par SHA-256 salé par monde,
+avec les pseudos associés, pendant la vie du quota. Le sel est dans le monde, protéger
+ses sauvegardes. Une IP dynamique ou partagée peut exiger une exception.
+
+Une réservation en mémoire précède l’authentification. Seul on_authplayer réussi
+avec get_auth renseigné valide l’association. Échec et délai libèrent la place.
+Luanti ne donne ni identifiant de tentative ni veto lors de create_auth. Un autre mod
+refusant après nous peut immobiliser une place jusqu’au délai. Une authentification
+plus lente que le délai, une création hors connexion ou un backend sans get_auth
+synchrone peut échapper au décompte. Ajuster le délai en conséquence.
+
+Exiger ensemble ffa_config et ffa_ip pour `/ffa_iplimit status|on|off`,
+`set <1..10000>`, `allow <ip> <nombre|unlimited>`, `remove <ip>` et `check <ip>`.
+`/ffa_iplimit reset` retire les deux réglages globaux du monde, les exceptions
+demeurent jusqu’à remove. Les commandes de gestion ne publient pas l’adresse.

@@ -1,3 +1,6 @@
 ffa_mod_names = false
 ffa_mod_reserved = admin,administrator,moderator,moderateur,manager,staff
 ffa_mod_name_allow =
+ffa_mod_ip_enabled = true
+ffa_mod_ip_max = 5
+ffa_mod_reservation = 90

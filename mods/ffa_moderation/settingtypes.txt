@@ -1,3 +1,6 @@
 ffa_mod_names (Contrôler les pseudos en préconnexion) bool false
 ffa_mod_reserved (Noms réservés) string admin,administrator,moderator,moderateur,manager,staff
 ffa_mod_name_allow (Exceptions exactes de pseudos) string
+ffa_mod_ip_enabled (Limiter les inscriptions) bool true
+ffa_mod_ip_max (Comptes distincts par IP) int 5 1 10000
+ffa_mod_reservation (Réservation en secondes) int 90 10 600

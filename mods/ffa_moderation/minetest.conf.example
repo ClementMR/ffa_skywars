@@ -28,3 +28,5 @@ ffa_mod_speed_margin = 1.65
 ffa_mod_grace = 3
 ffa_mod_threshold = 4
 ffa_mod_alert_delay = 20
+ffa_mod_fly = observe
+ffa_mod_airtime = 2.5

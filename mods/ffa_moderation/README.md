@@ -168,3 +168,12 @@ Grâce de trois secondes pour arrivée, réapparition, coups, TNT, perles et
 téléportations SkyWars. Les autres mods peuvent appeler
 `ffa_moderation.grace(player)` au déplacement. Les anciens callbacks des perles
 ne donnent que le nœud, la grâce est appliquée directement à chaque bénéficiaire.
+
+## Vol prolongé
+
+ffa_mod_fly accepte observe (défaut), off, return ou kick. Le délai minimal de
+2,5 s s’allonge avec la durée théorique du saut, la gravité effective et la latence.
+Une descente franche réinitialise la mesure, y compris au-dessus du vide. Les
+exemptions communes et les privilèges fly et noclip interrompent le contrôle.
+Une chute normale ne déclenche pas de retour. Vol très bref ou lentement descendant
+et comportements entre deux mesures peuvent passer inaperçus.

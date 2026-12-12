@@ -150,3 +150,21 @@ laissent passer. Cache en mémoire une heure, requêtes groupées par adresse ap
 connexion, 900 tentatives/jour UTC par monde, délai cinq secondes. Exceptions
 ffa_mod_vpn_allow par pseudo exact ou IP séparés par des virgules. Pour tester
 l’autorisation HTTP sans requête, passer -Http au script PowerShell.
+
+## Vitesse et échantillonnage commun
+
+Conserver les protections natives (anticheat_flags incluant movement et
+anticheat_movement_tolerance). Le moteur peut déjà corriger moved_too_fast.
+Toutes les 0,25 s, mesure horizontale selon movement_speed_walk, multiplicateurs
+speed et speed_walk (sprint 1,6), saut et RTT. Les échantillons retardés, joueurs
+attachés, morts, zones inconnues, liquides et échelles interrompent la mesure.
+Le privilège fast ou fly ou noclip exempte de la vitesse.
+
+Observation seule par défaut. Quatre anomalies avec décroissance de 1,5 point/s,
+une alerte par type toutes les 20 s maximum. Les douze dernières alertes sont
+conservées par session. Après calibration seulement, régler ffa_mod_fast sur
+return (dernier sol revérifié) ou kick. off désactive la règle. Aucune suspension.
+Grâce de trois secondes pour arrivée, réapparition, coups, TNT, perles et
+téléportations SkyWars. Les autres mods peuvent appeler
+`ffa_moderation.grace(player)` au déplacement. Les anciens callbacks des perles
+ne donnent que le nœud, la grâce est appliquée directement à chaque bénéficiaire.

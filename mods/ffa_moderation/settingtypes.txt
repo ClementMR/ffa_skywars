@@ -22,3 +22,9 @@ ffa_mod_vpn_ttl (Cache VPN en secondes) int 3600 60 86400
 ffa_mod_vpn_timeout (Délai HTTP en secondes) int 5 1 15
 ffa_mod_vpn_quota (Requêtes par jour UTC) int 900 1 1000
 ffa_mod_vpn_allow (Exceptions VPN) string
+ffa_mod_fast (Contrôle de vitesse) enum observe off,observe,return,kick
+ffa_mod_sample (Intervalle en secondes) float 0.25 0.1 0.5
+ffa_mod_speed_margin (Tolérance de vitesse) float 1.65 1.1 4
+ffa_mod_grace (Grâce en secondes) float 3 1 10
+ffa_mod_threshold (Score minimal) int 4 3 20
+ffa_mod_alert_delay (Intervalle des alertes en secondes) int 20 5 600

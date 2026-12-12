@@ -13,6 +13,7 @@ function skywars.teleport_player(player)
         return false
     end
 
+    ffa_moderation.grace(player)
     player:set_pos(spawn)
     player:set_velocity({x = 0, y = 0, z = 0})
     return true

@@ -183,6 +183,7 @@ local function apply_entity_physics(obj, pos, radius, drops, in_water, hitter)
 
 	local damage = (4 / dist) * radius
 	if obj:is_player() then
+		if core.global_exists("ffa_moderation") then ffa_moderation.grace(obj) end
 		local obj_vel = obj:get_velocity()
 		obj:add_velocity(calc_velocity(pos, obj_pos,
 				obj_vel, radius * player_velocity_mul))

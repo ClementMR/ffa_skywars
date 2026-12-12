@@ -14,3 +14,4 @@ ffa_mod_repeat_window (Fenêtre des répétitions en secondes) int 10 1 120
 ffa_mod_rate (Messages par fenêtre) int 6 1 50
 ffa_mod_window (Fenêtre de débit en secondes) int 4 1 60
 ffa_mod_mute (Silence en secondes) int 30 1 3600
+ffa_mod_page (Taille des pages de commandes) int 10 1 25

@@ -8,6 +8,10 @@ ffa_moderation = {
 }
 
 local M = ffa_moderation
+function M.keys()
+	return storage:get_keys()
+end
+
 function M.read(key, fallback)
 	local raw = storage:get_string(key)
 	if raw == "" then return fallback end
@@ -52,3 +56,4 @@ dofile(path .. "/names.lua")
 dofile(path .. "/ip.lua")
 dofile(path .. "/sanctions.lua")
 dofile(path .. "/chat.lua")
+dofile(path .. "/clients.lua")

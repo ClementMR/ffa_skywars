@@ -93,3 +93,13 @@ six majuscules sans minuscule (explication privée), quatrième répétition en 
 secondes même intercalée (kick), puis rafale (six messages en quatre secondes,
 avertissement puis mute de 30 s). Compteurs par compte. Seules les empreintes des
 messages récents sont stockées pour le débit, jamais leur texte.
+
+## Versions déclarées
+
+Historique actif. `/ffa_clients stats [page]` compte chaque couple compte/version une
+seule fois. `online [page]` décrit la session courante. `scan [joueur]` réactualise
+sans sanction. `contains <texte>` cherche littéralement sans tenir compte de la casse,
+`exact <version>` respecte la casse et `player <pseudo>` montre l’historique.
+Ajouter ` #2` pour la deuxième page de ces trois recherches. Réservé à ffa_manager.
+Le dernier protocole observé pour chaque couple est indépendant de version_string.
+L’absence de version forme un groupe « inconnue ». Ces déclarations sont falsifiables.

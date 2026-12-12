@@ -1,10 +1,11 @@
-param([string]$Luanti = "../../bin/luanti.exe", [string]$Xban2)
+param([string]$Luanti = "../../bin/luanti.exe", [string]$Xban2, [switch]$Http)
 $ErrorActionPreference = 'Stop'
 $world = Join-Path ([IO.Path]::GetTempPath()) ("ffa-test-" + [guid]::NewGuid())
 $runner = New-Item -ItemType Directory -Path "$world/worldmods/ffa_test"
 if ($Xban2) { Copy-Item -LiteralPath $Xban2 -Destination "$world/worldmods/xban2" -Recurse }
 Set-Content "$world/world.mt" "gameid = ffa_skywars`nbackend = sqlite3`nauth_backend = sqlite3`nplayer_backend = sqlite3`nmod_storage_backend = sqlite3"
 Set-Content "$world/test.conf" "bind_address = 127.0.0.1`nserver_announce = false`nport = 39874`nmg_name = singlenode"
+if ($Http) { Add-Content "$world/test.conf" "secure.http_mods = ffa_moderation`nffa_test_http = true" }
 Set-Content "$runner/mod.conf" "name = ffa_test`ndepends = skywars, ffa_moderation"
 @'
 local dir = core.get_modpath("ffa_moderation") .. "/tests/"

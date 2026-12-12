@@ -124,3 +124,29 @@ Le fichier clients.json conserve la licence MIT, les fichiers et la révision.
 Douze fichiers, cinq indices custom, 2 278 identifiants de 7 ou 9 chiffres hexadécimaux
 dont 318 collisions (libellés joints par |), zéro entrée invalide. Les descriptions
 sont ignorées. Les sept versions exactes fournies pour FFA ont priorité.
+
+## VPN et proxys
+
+Désactivé par défaut. Après information des joueurs et vérification de vos conditions
+d’utilisation, ouvrir un compte gratuit [ipapi.is](https://ipapi.is/developers.html)
+(1 000 requêtes/jour, usage commercial inclus, clé nécessaire pour les indicateurs).
+[Conditions](https://ipapi.is/terms.html) §§1–2, usage interne de sécurité uniquement,
+pas de redistribution, cache autorisé jusqu’à 30 jours, particuliers majeurs.
+Utiliser une clé de consultation dans le minetest.conf privé hors Git. Ne pas
+accorder secure.trusted_mods. Autoriser seulement ce mod pour HTTP si possible.
+
+```ini
+secure.http_mods = ffa_moderation
+ffa_mod_vpn = alert
+```
+
+Ajouter ffa_mod_vpn_key dans ce même fichier. Redémarrer. Les requêtes HTTPS POST
+contiennent seulement q (adresse IPv4 ou IPv6), la clé passe en en-tête. Le fournisseur
+voit aussi l’adresse du serveur. Aucun pseudo. La couverture IPv6 dépend des données
+disponibles. Un serveur VPN ou proxy ouvert identifié n’établit pas l’usage personnel.
+Seuls is_vpn ou is_proxy explicitement booléens vrais avec réponse cohérente peuvent
+provoquer un kick en mode kick. Hébergement seul, données manquantes, erreur ou quota
+laissent passer. Cache en mémoire une heure, requêtes groupées par adresse après
+connexion, 900 tentatives/jour UTC par monde, délai cinq secondes. Exceptions
+ffa_mod_vpn_allow par pseudo exact ou IP séparés par des virgules. Pour tester
+l’autorisation HTTP sans requête, passer -Http au script PowerShell.

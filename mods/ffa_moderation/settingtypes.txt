@@ -16,3 +16,9 @@ ffa_mod_window (Fenêtre de débit en secondes) int 4 1 60
 ffa_mod_mute (Silence en secondes) int 30 1 3600
 ffa_mod_page (Taille des pages de commandes) int 10 1 25
 ffa_mod_blacklist (Contrôle des versions) enum kick off,alert,kick
+ffa_mod_vpn (VPN après activation choisir alert) enum off off,alert,kick
+ffa_mod_vpn_key (Clé ipapi.is privée) string
+ffa_mod_vpn_ttl (Cache VPN en secondes) int 3600 60 86400
+ffa_mod_vpn_timeout (Délai HTTP en secondes) int 5 1 15
+ffa_mod_vpn_quota (Requêtes par jour UTC) int 900 1 1000
+ffa_mod_vpn_allow (Exceptions VPN) string

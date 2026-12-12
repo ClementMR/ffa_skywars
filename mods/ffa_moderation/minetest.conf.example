@@ -1,0 +1,3 @@
+ffa_mod_names = false
+ffa_mod_reserved = admin,administrator,moderator,moderateur,manager,staff
+ffa_mod_name_allow =

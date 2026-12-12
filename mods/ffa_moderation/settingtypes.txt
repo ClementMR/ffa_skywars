@@ -1,0 +1,3 @@
+ffa_mod_names (Contrôler les pseudos en préconnexion) bool false
+ffa_mod_reserved (Noms réservés) string admin,administrator,moderator,moderateur,manager,staff
+ffa_mod_name_allow (Exceptions exactes de pseudos) string

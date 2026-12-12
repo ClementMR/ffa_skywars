@@ -36,3 +36,12 @@ Depuis la racine du jeu dans PowerShell 7, lancer `./utils/test_moderation.ps1`
 (ou préciser -Luanti chemin/vers/luanti). Un monde temporaire distinct est créé
 sur l’interface locale, le serveur charge les tests Lua et s’arrête. Le script
 affiche le chemin du monde et de ses journaux. Lancer aussi `luacheck mods/ffa_moderation`.
+
+## Pseudos
+
+Contrôle désactivé au départ. Avec ffa_manager, vérifier `/ffa_names check <pseudo>`
+puis `/ffa_names audit [page]` (dix résultats, nécessite auth.iterate). Placer les
+comptes légitimes dans ffa_mod_name_allow, séparés par des virgules, casse exacte.
+Compléter ffa_mod_reserved si besoin. Passer ffa_mod_names à true et redémarrer.
+Le refus en préconnexion s’applique aussi aux anciens comptes, sans annonce ni point.
+Les imitations sont limitées aux noms réservés normalisés et suffixes numériques.

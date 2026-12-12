@@ -1,7 +1,7 @@
 local M = ffa_moderation
 local S = M.S
 core.register_privilege("ffa_sanction", {
-	description=S("Appliquer et corriger des sanctions FFA"),
+	description=S("Apply and correct FFA sanctions"),
 	give_to_admin=true, give_to_singleplayer=false,
 })
 
@@ -40,7 +40,7 @@ function M.active(name, kind)
 	return latest
 end
 
-local labels = {warn=S("Avertissement"), kick=S("Expulsion"), mute=S("Silence"), ban=S("Ban temporaire")}
+local labels = {warn=S("Warning"), kick=S("Kick"), mute=S("Mute"), ban=S("Temporary ban")}
 M.labels = labels
 local leaving = {}
 core.register_on_leaveplayer(function(p) leaving[p:get_player_name()] = nil end)
@@ -59,7 +59,7 @@ function M.sanction(name, kind, author, reason, rule, seconds)
 	history[entry.id] = entry
 	M.write("sanctions:" .. name, history)
 	local msg = S("@1 — @2", labels[kind], reason)
-	if timed then msg = msg .. " " .. S("Fin @1", os.date("!%Y-%m-%d %H:%M UTC", entry.expires)) end
+	if timed then msg = msg .. " " .. S("Ends @1", os.date("!%Y-%m-%d %H:%M UTC", entry.expires)) end
 	if core.get_player_by_name(name) then
 		if eject then
 			leaving[name] = true
@@ -69,7 +69,7 @@ function M.sanction(name, kind, author, reason, rule, seconds)
 		end
 	end
 	if M.visible(name) then
-		M.notify(S("@1 • @2 • compte local #@3 • @4", name, labels[kind], entry.id, rule))
+		M.notify(S("@1 • @2 • local account #@3 • @4", name, labels[kind], entry.id, rule))
 	end
 	core.log("action", ("[ffa_moderation] %s %s %s #%d %s"):format(author, kind, name, entry.id, rule))
 	return entry
@@ -88,20 +88,20 @@ end
 function M.ban_check(name)
 	local ban = M.active(name, "ban")
 	if ban then
-		return S("Compte suspendu jusqu’au @1 — @2", os.date("!%Y-%m-%d %H:%M UTC", ban.expires), ban.reason)
+		return S("Account suspended until @1 — @2", os.date("!%Y-%m-%d %H:%M UTC", ban.expires), ban.reason)
 	end
 end
 core.register_on_prejoinplayer(M.ban_check)
 
 core.register_chatcommand("ffa_revoke", {
-	params = "<pseudo> <id> <motif>",
+	params = "<player> <id> <reason>",
 	privs = {ffa_manager=true, ffa_sanction=true},
-	description = S("Corriger uniquement une sanction locale"),
+	description = S("Correct a single local sanction"),
 	func = function(author, param)
 		local name, id, reason = param:match("^(%S+) (%d+) (.+)$")
 		if name and name:match("^[%w_-]+$") and M.confirm_revoke(author, name, tonumber(id), reason) then
 			return true
 		end
-		return false, S("Sanction introuvable, déjà corrigée ou motif invalide.")
+		return false, S("Sanction missing, already corrected or invalid reason.")
 	end,
 })

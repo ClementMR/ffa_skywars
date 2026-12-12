@@ -1,37 +1,37 @@
-ffa_mod_names (Contrôler les pseudos en préconnexion) bool false
-ffa_mod_reserved (Noms réservés) string admin,administrator,moderator,moderateur,manager,staff
-ffa_mod_name_allow (Exceptions exactes de pseudos) string
-ffa_mod_ip_enabled (Limiter les inscriptions) bool true
-ffa_mod_ip_max (Comptes distincts par IP) int 5 1 10000
-ffa_mod_reservation (Réservation en secondes) int 90 10 600
-ffa_mod_chat (Filtrer le chat) bool true
-ffa_mod_strikes (Infractions avant suspension) int 3 1 100
-ffa_mod_period (Fenêtre des infractions en secondes) int 604800 1 31536000
-ffa_mod_ban (Durée de suspension en secondes) int 86400 1 31536000
-ffa_mod_caps (Lettres majuscules minimum) int 6 1 100
-ffa_mod_repeats (Répétitions admises) int 3 1 30
-ffa_mod_repeat_window (Fenêtre des répétitions en secondes) int 10 1 120
-ffa_mod_rate (Messages par fenêtre) int 6 1 50
-ffa_mod_window (Fenêtre de débit en secondes) int 4 1 60
-ffa_mod_mute (Silence en secondes) int 30 1 3600
-ffa_mod_page (Taille des pages de commandes) int 10 1 25
-ffa_mod_blacklist (Contrôle des versions) enum kick off,alert,kick
-ffa_mod_vpn (VPN après activation choisir alert) enum off off,alert,kick
-ffa_mod_vpn_key (Clé ipapi.is privée) string
-ffa_mod_vpn_ttl (Cache VPN en secondes) int 3600 60 86400
-ffa_mod_vpn_timeout (Délai HTTP en secondes) int 5 1 15
-ffa_mod_vpn_quota (Requêtes par jour UTC) int 900 1 1000
-ffa_mod_vpn_allow (Exceptions VPN) string
-ffa_mod_fast (Contrôle de vitesse) enum observe off,observe,return,kick
-ffa_mod_sample (Intervalle en secondes) float 0.25 0.1 0.5
-ffa_mod_speed_margin (Tolérance de vitesse) float 1.65 1.1 4
-ffa_mod_grace (Grâce en secondes) float 3 1 10
-ffa_mod_threshold (Score minimal) int 4 3 20
-ffa_mod_alert_delay (Intervalle des alertes en secondes) int 20 5 600
-ffa_mod_fly (Contrôle du vol) enum observe off,observe,return,kick
-ffa_mod_airtime (Durée aérienne minimale en secondes) float 2.5 1 15
-ffa_mod_noclip (Contrôle des traversées) enum observe off,observe
-ffa_mod_report_delay (Délai de signalement en secondes) int 60 1 3600
-ffa_mod_report_length (Motif maximal en octets) int 160 10 300
-ffa_mod_report_days (Conservation après clôture en jours) int 30 1 365
-ffa_mod_form_ttl (Validité du panel en secondes) int 120 15 600
+ffa_mod_names (Check player names before login) bool false
+ffa_mod_reserved (Reserved names) string admin,administrator,moderator,moderateur,manager,staff
+ffa_mod_name_allow (Exact name exceptions) string
+ffa_mod_ip_enabled (Limit new accounts) bool true
+ffa_mod_ip_max (Distinct accounts per IP) int 5 1 10000
+ffa_mod_reservation (Reservation timeout in seconds) int 90 10 600
+ffa_mod_chat (Moderate public chat) bool true
+ffa_mod_strikes (Strikes before suspension) int 3 1 100
+ffa_mod_period (Strike window in seconds) int 604800 1 31536000
+ffa_mod_ban (Suspension duration in seconds) int 86400 1 31536000
+ffa_mod_caps (Minimum uppercase letters) int 6 1 100
+ffa_mod_repeats (Allowed repetitions) int 3 1 30
+ffa_mod_repeat_window (Repeat window in seconds) int 10 1 120
+ffa_mod_rate (Messages per window) int 6 1 50
+ffa_mod_window (Rate window in seconds) int 4 1 60
+ffa_mod_mute (Mute duration in seconds) int 30 1 3600
+ffa_mod_page (Command page size) int 10 1 25
+ffa_mod_blacklist (Disallowed client builds) enum kick off,alert,kick
+ffa_mod_vpn (VPN checks - start with alert) enum off off,alert,kick
+ffa_mod_vpn_key (Private ipapi.is key) string
+ffa_mod_vpn_ttl (VPN cache time in seconds) int 3600 60 86400
+ffa_mod_vpn_timeout (HTTP timeout in seconds) int 5 1 15
+ffa_mod_vpn_quota (Daily requests in UTC) int 900 1 1000
+ffa_mod_vpn_allow (VPN exceptions) string
+ffa_mod_fast (Movement speed checks) enum observe off,observe,return,kick
+ffa_mod_sample (Sampling interval in seconds) float 0.25 0.1 0.5
+ffa_mod_speed_margin (Speed tolerance) float 1.65 1.1 4
+ffa_mod_grace (Grace period in seconds) float 3 1 10
+ffa_mod_threshold (Minimum anomaly score) int 4 3 20
+ffa_mod_alert_delay (Alert cooldown in seconds) int 20 5 600
+ffa_mod_fly (Flight checks) enum observe off,observe,return,kick
+ffa_mod_airtime (Minimum airborne time in seconds) float 2.5 1 15
+ffa_mod_noclip (Solid obstacle checks) enum observe off,observe
+ffa_mod_report_delay (Report cooldown in seconds) int 60 1 3600
+ffa_mod_report_length (Maximum reason length in bytes) int 160 10 300
+ffa_mod_report_days (Closed report retention in days) int 30 1 365
+ffa_mod_form_ttl (Dashboard timeout in seconds) int 120 15 600

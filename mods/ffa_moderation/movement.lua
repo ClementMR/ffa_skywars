@@ -83,7 +83,7 @@ local function respond(p, state, check, detail, frame)
 	M.alert(name, S("@1 • @2 • RTT @3 ms", kind, detail, math.floor(frame.rtt*1000)))
 	if frame.dy < -.05 or frame.env.inside then return end
 	if check.mode == "kick" then
-		M.sanction(name, "kick", "FFA", S("Déplacement anormal répété (@1).", kind), kind)
+		M.sanction(name, "kick", "FFA", S("Repeated unusual movement (@1).", kind), kind)
 		M.grace(p)
 	elseif check.mode == "return" and state.safe then
 		local env = M.surround(state.safe, frame.box)
@@ -144,7 +144,7 @@ M.movement_check("fast", function(f)
 	local jump = f.env.ground and 1 or 1.25
 	local limit = f.speed * tolerance * jump * (f.dt + f.rtt*.5) + .35
 	if f.distance > limit then
-		return S("vitesse @1, limite @2 blocs/s", ("%.1f"):format(f.distance/f.dt), ("%.1f"):format(limit/f.dt))
+		return S("speed @1, limit @2 blocks/s", ("%.1f"):format(f.distance/f.dt), ("%.1f"):format(limit/f.dt))
 	end
 end)
 

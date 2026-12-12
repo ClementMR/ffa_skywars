@@ -22,23 +22,23 @@ end
 function M.names_prejoin(name)
 	local rule = M.name_issue(name)
 	if rule then
-		return S("Pseudo interdit ou réservé (@1). Changez de pseudo ou contactez le staff.", rule)
+		return S("Disallowed or reserved name (@1). Change your name or contact staff.", rule)
 	end
 end
 
 if M.enabled("names", false) then core.register_on_prejoinplayer(M.names_prejoin) end
 
 core.register_chatcommand("ffa_names", {
-	params = "check <pseudo> | audit [page]",
+	params = "check <player> | audit [page]",
 	privs = {ffa_manager=true},
-	description = S("Vérifier les pseudos avant activation"),
+	description = S("Check names before enabling the filter"),
 	func = function(_, param)
 		local name = param:match("^check ([%w_-]+)$")
-		if name then return true, M.names_prejoin(name) or S("Pseudo accepté.") end
+		if name then return true, M.names_prejoin(name) or S("Name accepted.") end
 		local page = param:match("^audit%s*(%d*)$")
-		if not page then return false, S("Utiliser check ou audit.") end
+		if not page then return false, S("Use check or audit.") end
 		local auth = core.get_auth_handler()
-		if not auth.iterate then return false, S("Liste des comptes indisponible.") end
+		if not auth.iterate then return false, S("Account list unavailable.") end
 		local matches = {}
 		for account in auth.iterate() do
 			local rule = M.name_issue(account)
@@ -46,7 +46,7 @@ core.register_chatcommand("ffa_names", {
 		end
 		table.sort(matches)
 		local start = (math.max(1, tonumber(page) or 1) - 1) * 10 + 1
-		if start > #matches then return true, S("Aucun résultat sur cette page.") end
+		if start > #matches then return true, S("No results on this page.") end
 		return true, table.concat(matches, "\n", start, math.min(start + 9, #matches))
 	end,
 })

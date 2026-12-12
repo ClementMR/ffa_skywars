@@ -43,20 +43,20 @@ local function report(author, param)
 	local target, reason = param:match("^([%w_-]+)%s+(.+)$")
 	if not target or target == author or not core.get_player_by_name(target) or not M.visible(target)
 			or not M.visible(author) or not M.reason(reason, length) then
-		return false, S("Joueur indisponible ou motif invalide (maximum @1 octets).", length)
+		return false, S("Player unavailable or invalid reason (maximum @1 bytes).", length)
 	end
-	if pending[pair(author, target)] then return false, S("Signalement déjà ouvert.") end
+	if pending[pair(author, target)] then return false, S("Report already open.") end
 	local now = M.now()
 	if last[author] and now - last[author] < cooldown then
-		return false, S("Patientez encore @1 s.", cooldown - (now - last[author]))
+		return false, S("Wait another @1 s.", cooldown - (now - last[author]))
 	end
 	local id = M.read("report_seq", 0) + 1
 	local item = {id=id, author=author, target=target, reason=reason, date=now}
 	M.write("report_seq", id)
 	M.write("report:" .. id, item)
 	remember(item)
-	M.notify(S("Signalement #@1 concernant @2. Voir /ffa_reports.", id, target))
-	return true, S("Signalement #@1 transmis au staff.", id)
+	M.notify(S("Report #@1 about @2. See /ffa_reports.", id, target))
+	return true, S("Report #@1 sent to staff.", id)
 end
 
 function M.handle_report(name, id, action, note)
@@ -78,18 +78,18 @@ end
 
 function M.report_line(r)
 	return S("#@1 • @2 • @3 → @4 • @5 • @6", r.id, os.date("!%d/%m %H:%M", r.date), r.author,
-		r.target, r.reason, r.closed and S("Clos par @1 — @2", r.by, r.note) or r.owner or S("À traiter"))
+		r.target, r.reason, r.closed and S("Closed by @1 — @2", r.by, r.note) or r.owner or S("Open"))
 end
 
 core.register_chatcommand("report", {
-	params="<joueur> <motif>",
-	description=S("Signaler un joueur en privé au staff"),
+	params="<player> <reason>",
+	description=S("Report a player privately to staff"),
 	func=report,
 })
 core.register_chatcommand("ffa_reports", {
 	privs={ffa_manager=true},
-	params="[list|closed] [page] | claim <id> | close <id> <motif>",
-	description=S("Gérer les signalements"),
+	params="[list|closed] [page] | claim <id> | close <id> <reason>",
+	description=S("Manage reports"),
 	func=function(name, param)
 		local cmd, id, note = param:match("^(%a*)%s*(%d*)%s*(.*)$")
 		if cmd == "" or cmd == "list" or cmd == "closed" then
@@ -101,7 +101,7 @@ core.register_chatcommand("ffa_reports", {
 			end
 			return M.page(rows, id)
 		end
-		if M.handle_report(name, tonumber(id), cmd, note) then return true, S("Signalement mis à jour.") end
-		return false, S("Action impossible. Vérifier le numéro, la prise en charge et le motif.")
+		if M.handle_report(name, tonumber(id), cmd, note) then return true, S("Report updated.") end
+		return false, S("Check the number, assignment and reason.")
 	end,
 })

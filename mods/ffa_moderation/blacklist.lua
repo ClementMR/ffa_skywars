@@ -11,7 +11,7 @@ function M.alert(name, message)
 		if #alerts > 12 then table.remove(alerts, 1) end
 		session.alerts = alerts
 	end
-	if M.visible(name) then M.notify(S("Alerte @1 — @2", name, message)) end
+	if M.visible(name) then M.notify(S("Alert for @1 — @2", name, message)) end
 end
 
 local function valid(s)
@@ -42,7 +42,7 @@ end
 local function reload()
 	return M.load_blacklist(M.json(M.path .. "/clients.json"))
 end
-if not reload() then core.log("error", "[ffa_moderation] clients.json invalide") end
+if not reload() then core.log("error", "[ffa_moderation] invalid clients.json") end
 
 function M.classify(v)
 	if not valid(v) then return end
@@ -68,9 +68,9 @@ core.register_on_joinplayer(function(player)
 	if not session or mode == "off" then return end
 	local action, match = M.classify(session.version)
 	if action == "kick" and mode == "kick" then
-		M.sanction(name, "kick", "FFA", S("Version interdite (@1). Utilisez un client officiel.", match), "client")
+		M.sanction(name, "kick", "FFA", S("Disallowed version (@1). Use an official client.", match), "client")
 	elseif action then
-		M.alert(name, S("Vérifier la version déclarée (@1).", match))
+		M.alert(name, S("Review the reported version (@1).", match))
 	end
 end)
 
@@ -78,39 +78,39 @@ local function command(author, param)
 	local cmd, arg = param:match("^(%a+)%s*(.-)%s*$")
 	if cmd == "check" and valid(arg) then
 		local action, label = M.classify(arg)
-		return true, action and action .. " — " .. label or S("Aucune correspondance.")
+		return true, action and action .. " — " .. label or S("No match.")
 	elseif cmd == "list" then
 		local rows = {}
 		for v, label in pairs(rules and rules.exact or {}) do
 			if edits[v] == nil then rows[#rows+1] = v .. " — " .. label end
 		end
 		for v, label in pairs(edits) do
-			rows[#rows+1] = v .. " — " .. (label or S("exception locale"))
+			rows[#rows+1] = v .. " — " .. (label or S("local exception"))
 		end
 		for id, label in pairs(rules and rules.builds or {}) do rows[#rows+1] = id .. " — " .. label end
-		for _, word in ipairs(rules and rules.hints or {}) do rows[#rows+1] = S("Indice @1", word) end
+		for _, word in ipairs(rules and rules.hints or {}) do rows[#rows+1] = S("Hint @1", word) end
 		return M.page(rows, arg)
 	end
-	if not M.has(author, "ffa_config") then return false, S("Privilège ffa_config requis.") end
+	if not M.has(author, "ffa_config") then return false, S("Requires ffa_config.") end
 	if cmd == "reload" and arg == "" then
-		if not reload() then return false, S("Fichier rejeté, liste précédente conservée.") end
+		if not reload() then return false, S("File rejected. Previous list retained.") end
 	elseif cmd == "remove" and valid(arg) then
 		if edits[arg] == false then edits[arg] = nil else edits[arg] = false end
 	elseif cmd == "add" then
 		local v, label = arg:match("^(%S+) (.+)$")
-		if not valid(v) or not valid(label) then return false, S("Version et libellé requis.") end
+		if not valid(v) or not valid(label) then return false, S("Version and label required.") end
 		edits[v] = label
 	else
-		return false, S("Voir /help ffa_blacklist.")
+		return false, S("See /help ffa_blacklist.")
 	end
 	M.write("blacklist", edits)
 	core.log("action", "[ffa_moderation] " .. author .. " blacklist " .. cmd)
-	return true, S("Liste mise à jour.")
+	return true, S("List updated.")
 end
 
 core.register_chatcommand("ffa_blacklist", {
 	privs={ffa_manager=true},
-	params="list [page] | check <version> | add <version> <libellé> | remove <version> | reload",
-	description=S("Examiner ou modifier les versions interdites"),
+	params="list [page] | check <version> | add <version> <label> | remove <version> | reload",
+	description=S("Review or edit disallowed builds"),
 	func=command,
 })

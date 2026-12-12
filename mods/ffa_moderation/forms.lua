@@ -1,11 +1,11 @@
 local M = ffa_moderation
 local S, F = M.S, core.formspec_escape
-local tabs = {S("Joueurs"), S("Sanctions"), S("Clients"), S("Alertes"), S("Signalements")}
+local tabs = {S("Players"), S("Sanctions"), S("Clients"), S("Alerts"), S("Reports")}
 local style = "bgcolor[#10131CF4;true]style_type[button;bgcolor=#284B63;bgcolor_hovered=#3C6E71;border=true]"
 	.. "style_type[button_exit;bgcolor=#A23B3B;border=true]style_type[field;bgcolor=#10131C]"
 local controls = {
-	{"warn", S("Avertir")}, {"mute", S("Silence")}, {"kick", S("Expulser")},
-	{"ban", S("Bannir")}, {"revoke", S("Corriger")},
+	{"warn", S("Warn")}, {"mute", S("Mute")}, {"kick", S("Kick")},
+	{"ban", S("Ban")}, {"revoke", S("Correct")},
 }
 M.controls = controls
 
@@ -21,31 +21,31 @@ end
 
 local function confirmation(state)
 	local action = state.pending
-	local scope = action.kind == "close" and S("Signalement concernant @1", state.target)
-		or S("Compte local uniquement • @1", state.target)
+	local scope = action.kind == "close" and S("Report about @1", state.target)
+		or S("Local account only • @1", state.target)
 	local text = scope .. "\n" .. action.label
-	if action.seconds then text = text .. " • " .. S("@1 secondes", action.seconds)
-	else text = text .. " • " .. S("action ponctuelle") end
+	if action.seconds then text = text .. " • " .. S("@1 seconds", action.seconds)
+	else text = text .. " • " .. S("one-time action") end
 	if action.id then text = text .. " #" .. action.id end
-	text = text .. "\n" .. S("Motif • @1", action.reason)
+	text = text .. "\n" .. S("Reason • @1", action.reason)
 	return "formspec_version[6]size[9,5]" .. style
-		.. "label[0.45,0.5;" .. F(S("Confirmer l’action")) .. "]"
+		.. "label[0.45,0.5;" .. F(S("Confirm action")) .. "]"
 		.. "box[0.35,1;8.3,2.55;#243147]textarea[0.55,1.15;7.9,2.2;;;" .. F(text) .. "]"
-		.. button(.45,3.98,3.8,"cancel",S("Retour"))
-		.. "style[confirm;bgcolor=#A23B3B]" .. button(4.65,3.98,3.9,"confirm",S("Confirmer"))
+		.. button(.45,3.98,3.8,"cancel",S("Back"))
+		.. "style[confirm;bgcolor=#A23B3B]" .. button(4.65,3.98,3.9,"confirm",S("Confirm"))
 end
 
 local function actions(spec, viewer, state)
 	local reports = state.tab == 5
 	if not reports and not M.has(viewer, "ffa_sanction") then
-		spec[#spec+1] = "label[4.04,7.44;" .. F(S("Consultation seule")) .. "]"
+		spec[#spec+1] = "label[4.04,7.44;" .. F(S("Read only")) .. "]"
 		return
 	end
-	spec[#spec+1] = field(4.04,6.53,3.98,"reason",S("Motif"))
-	spec[#spec+1] = field(8.14,6.53,1.24,"id",S("N°"))
+	spec[#spec+1] = field(4.04,6.53,3.98,"reason",S("Reason"))
+	spec[#spec+1] = field(8.14,6.53,1.24,"id",S("ID"))
 	if reports then
-		spec[#spec+1] = button(4.04,7.42,3.38,"claim",S("Prendre en charge"))
-		spec[#spec+1] = button(7.53,7.42,3.38,"close",S("Clôturer"))
+		spec[#spec+1] = button(4.04,7.42,3.38,"claim",S("Claim"))
+		spec[#spec+1] = button(7.53,7.42,3.38,"close",S("Close"))
 	else
 		spec[#spec+1] = field(9.5,6.53,1.41,"minutes",S("Minutes"),"30")
 		for i, entry in ipairs(controls) do
@@ -60,7 +60,7 @@ function M.dashboard_form(viewer, state, reveal)
 		"formspec_version[6]size[11.3,8.5]padding[0.025,0.025]", style,
 		"box[0.2,1.12;3.47,7.13;#18212C]box[3.83,1.12;7.27,7.13;#18212C]",
 		"button_exit[10.46,0.27;0.64,0.64;exit;×]",
-		field(.36,1.49,2.27,"search",S("Pseudo"),state.filter),
+		field(.36,1.49,2.27,"search",S("Name"),state.filter),
 		button(2.73,1.48,.78,"find",S("OK")),
 	}
 	for i, title in ipairs(tabs) do
@@ -79,16 +79,16 @@ function M.dashboard_form(viewer, state, reveal)
 		spec[#spec+1] = button(.36,2.28+(i-1)*.71,3.15,"row"..i,label,name == state.target)
 		spec[#spec+1] = "tooltip[row" .. i .. ";" .. F(name) .. "]"
 	end
-	if #list == 0 then spec[#spec+1] = "label[0.54,2.7;" .. F(S("Aucun résultat")) .. "]" end
+	if #list == 0 then spec[#spec+1] = "label[0.54,2.7;" .. F(S("No results")) .. "]" end
 	spec[#spec+1] = button(.36,7.42,.71,"prev","‹") .. button(2.8,7.42,.71,"next","›")
 	spec[#spec+1] = "label[1.39,7.74;" .. F(S("@1 / @2", state.page, pages)) .. "]"
 	if not state.target then
-		spec[#spec+1] = "label[4.04,1.8;" .. F(S("Sélectionnez un compte à gauche.")) .. "]"
+		spec[#spec+1] = "label[4.04,1.8;" .. F(S("Select an account on the left.")) .. "]"
 	else
-		local status = M.online[state.target] and S("en ligne") or S("hors ligne")
+		local status = M.online[state.target] and S("online") or S("offline")
 		spec[#spec+1] = "label[4.04,1.64;" .. F(state.target .. " • " .. status) .. "]"
 		if M.has(viewer, "ffa_ip") and M.online[state.target] then
-			spec[#spec+1] = button(9.63,1.32,1.28,"reveal",reveal and S("Masquer") or S("IP"))
+			spec[#spec+1] = button(9.63,1.32,1.28,"reveal",reveal and S("Hide") or S("IP"))
 		end
 		local detail = M.profile(viewer, state, reveal)
 		spec[#spec+1] = "box[4.04,2.08;6.87,3.87;#243147]textarea[4.16,2.2;6.63,3.6;;;" .. F(detail) .. "]"

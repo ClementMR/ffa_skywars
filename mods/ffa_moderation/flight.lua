@@ -16,7 +16,7 @@ function M.flight(f, state)
 	local allowed = math.max(minimum, arc + .6 + 2*f.rtt)
 	state.air = (state.air or 0) + f.dt
 	if state.air > allowed then
-		return S("En l’air @1 s, variation verticale @2 blocs/s, gravité @3",
+		return S("Airborne for @1 s, vertical speed @2 blocks/s, gravity @3",
 			("%.1f"):format(state.air), ("%.1f"):format(f.dy/f.dt), ("%.1f"):format(g))
 	end
 end

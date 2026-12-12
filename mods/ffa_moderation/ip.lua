@@ -1,8 +1,8 @@
 local M = ffa_moderation
 local S = M.S
 for priv, description in pairs({
-	ffa_config = S("Configurer la modération"),
-	ffa_ip = S("Consulter les adresses et comptes associés"),
+	ffa_config = S("Configure moderation"),
+	ffa_ip = S("View addresses and linked accounts"),
 }) do
 	core.register_privilege(priv, {description=description, give_to_admin=true, give_to_singleplayer=false})
 end
@@ -82,14 +82,14 @@ function M.ip_prejoin(name, address)
 	local mode, limit = config()
 	if mode == "off" or core.get_auth_handler().get_auth(name) then return end
 	local ip = M.ip(address)
-	if not ip then return S("Adresse invalide.") end
+	if not ip then return S("Invalid address.") end
 	local key = M.ip_key(ip)
 	local accounts = M.read("accounts:" .. key, {})
 	local queue = pending[key] or {}
 	if queue[name] then return end
 	limit = M.read("limit:" .. key, limit)
 	if limit ~= "unlimited" and not accounts[name] and count(accounts) + count(queue) >= limit then
-		return S("Limite de @1 comptes pour cette adresse. Contactez un administrateur.", limit)
+		return S("Limit of @1 accounts for this address. Contact an administrator.", limit)
 	end
 	local ticket = {}
 	queue[name], pending[key] = ticket, queue
@@ -125,7 +125,7 @@ end
 core.register_chatcommand("ffa_iplimit", {
 	privs = {ffa_config=true, ffa_ip=true},
 	params = "status | on | off | set <n> | allow <ip> <n|unlimited> | remove <ip> | check <ip> | reset",
-	description = S("Plafond des nouveaux comptes par IP"),
+	description = S("New account limit per IP"),
 	func = function(name, param)
 		local cmd, arg, value = param:match("^(%a+)%s*(%S*)%s*(%S*)$")
 		local ip = M.ip(arg)
@@ -143,13 +143,13 @@ core.register_chatcommand("ffa_iplimit", {
 			M.write("limit:" .. key)
 		elseif cmd == "check" and key and value == "" then
 			local _, limit = config()
-			return true, S("@1 comptes, @2 réservations, plafond @3", count(M.read("accounts:" .. key, {})),
+			return true, S("@1 accounts, @2 reservations, limit @3", count(M.read("accounts:" .. key, {})),
 				count(pending[key] or {}), M.read("limit:" .. key, limit))
 		elseif param ~= "status" then
-			return false, S("Paramètres invalides. Voir /help ffa_iplimit.")
+			return false, S("Invalid arguments. See /help ffa_iplimit.")
 		end
 		if cmd ~= "status" then core.log("action", "[ffa_moderation] " .. name .. " iplimit " .. cmd) end
 		local mode, limit = config()
-		return true, S("Limite IP @1, plafond général @2.", mode, limit)
+		return true, S("IP limit @1, default cap @2.", mode, limit)
 	end,
 })

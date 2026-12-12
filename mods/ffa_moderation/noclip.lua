@@ -56,7 +56,7 @@ function M.noclip(f)
 			end
 		end
 	end
-	if obstacle then return S("Traversée de @1 sur @2 blocs", obstacle, ("%.2f"):format(f.distance)) end
+	if obstacle then return S("Crossed @1 over @2 blocks", obstacle, ("%.2f"):format(f.distance)) end
 end
 
 M.movement_check("noclip", M.noclip, true)

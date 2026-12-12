@@ -119,13 +119,13 @@ end
 
 core.register_chatcommand("ffa_filter", {
 	privs = {ffa_manager=true},
-	params = "chat|name <texte>",
-	description = S("Tester une règle sans sanction"),
+	params = "chat|name <text>",
+	description = S("Test a rule without sanctions"),
 	func = function(_, param)
 		local scope, text = param:match("^(%a+)%s+(.+)$")
-		if scope ~= "chat" and scope ~= "name" then return false, S("Utiliser chat ou name.") end
+		if scope ~= "chat" and scope ~= "name" then return false, S("Use chat or name.") end
 		local hit = M.filter(text, scope)
-		if not hit then return true, S("Aucune règle.") end
-		return true, hit.ambiguous and S("Ambigu @1", hit.rule) or S("Règle @1", hit.rule)
+		if not hit then return true, S("No matching rule.") end
+		return true, hit.ambiguous and S("Ambiguous @1", hit.rule) or S("Rule @1", hit.rule)
 	end,
 })

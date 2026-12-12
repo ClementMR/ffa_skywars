@@ -23,7 +23,7 @@ local function offense(name, rule)
 		end
 	end
 	return M.sanction(name, count >= strikes and "ban" or "kick", "FFA",
-		S("Contenu interdit (@1/@2)", count, strikes), "chat/" .. rule, suspension)
+		S("Disallowed content (@1/@2)", count, strikes), "chat/" .. rule, suspension)
 end
 
 local function spam(name, text)
@@ -43,43 +43,43 @@ local function spam(name, text)
 	end
 	if same >= repeats then
 		M.write(key)
-		M.sanction(name, "kick", "FFA", S("Message répété trop souvent."), "repeat")
+		M.sanction(name, "kick", "FFA", S("Message repeated too often."), "repeat")
 		return true
 	end
 	local limited = total >= rate
 	if limited and warned then
 		M.write(key)
-		M.sanction(name, "mute", "FFA", S("Débit excessif."), "rate", mute)
+		M.sanction(name, "mute", "FFA", S("Too many messages."), "rate", mute)
 		return true
 	end
 	recent[#recent + 1] = {hash=hash, at=now, limited=limited}
 	M.write(key, recent)
-	if limited then core.chat_send_player(name, S("Ralentissez avant le prochain message.")) end
+	if limited then core.chat_send_player(name, S("Slow down before your next message.")) end
 	return limited
 end
 
 function M.block_chat(name, text)
 	if not M.has(name, "shout") then
-		core.chat_send_player(name, S("Vous n’avez pas le droit de parler."))
+		core.chat_send_player(name, S("You do not have permission to speak."))
 		return true
 	end
 	local silence = M.active(name, "mute")
 	if silence then
-		core.chat_send_player(name, S("Silence encore @1 s.", silence.expires - M.now()))
+		core.chat_send_player(name, S("Muted for another @1 s.", silence.expires - M.now()))
 		return true
 	end
 	if not enabled then return false end
 	local hit = M.filter(text, "chat")
 	if hit then
 		if hit.ambiguous then
-			core.chat_send_player(name, S("Formulation ambiguë, merci de reformuler."))
+			core.chat_send_player(name, S("Ambiguous wording. Please rephrase."))
 		else
 			offense(name, hit.rule)
 		end
 		return true
 	end
 	if M.shouting(text, caps) then
-		core.chat_send_player(name, S("Évitez les messages tout en majuscules."))
+		core.chat_send_player(name, S("Avoid all-caps messages."))
 		return true
 	end
 	return spam(name, text)

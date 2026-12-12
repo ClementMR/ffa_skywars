@@ -1,6 +1,4 @@
 local M = ffa_moderation
-assert(core.get_translated_string("en", M.S("Joueurs")) == "Players")
-assert(core.get_translated_string("fr", M.S("Joueurs")) == "Joueurs")
 local mock = {}
 local function stub(k, value)
 	mock[k] = core[k]
@@ -34,6 +32,11 @@ M.write("sanctions:Sample")
 M.observe_client("Sample", {version_string=ver}, true)
 assert(not open("Manager", "Invisible"))
 assert(open("Manager", "Sample"))
+for _, language in ipairs({"en", "fr"}) do
+	local form = core.get_translated_string(language, spec)
+	assert(form:find("Players", 1, true) and form:find("Reports", 1, true))
+	assert(not form:find("Joueurs", 1, true))
+end
 assert(spec:find(core.formspec_escape(ver), 1, true) and not spec:find(ip, 1, true))
 assert(not spec:find("Invisible", 1, true))
 local count = 0

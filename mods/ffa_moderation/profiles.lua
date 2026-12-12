@@ -2,7 +2,7 @@ local M = ffa_moderation
 local S = M.S
 
 local function date(t)
-	if not t or t < 1 then return S("inconnue") end
+	if not t or t < 1 then return S("unknown") end
 	return os.date("!%d/%m/%Y %H:%M UTC", t)
 end
 
@@ -38,7 +38,7 @@ end
 
 local function network(name, info)
 	local ip = info and M.ip(info.address)
-	if not ip then return S("Adresse indisponible.") end
+	if not ip then return S("Address unavailable.") end
 	local associated = M.read("accounts:" .. M.ip_key(ip), {})
 	for other in pairs(M.online) do
 		local data = core.get_player_information(other)
@@ -49,7 +49,7 @@ local function network(name, info)
 		if account ~= name and M.visible(account) then list[#list+1] = account end
 	end
 	table.sort(list)
-	return S("IP actuelle @1 • autres inscriptions ou sessions visibles @2", ip, table.concat(list, ", "))
+	return S("Current IP @1 • other visible registrations or sessions @2", ip, table.concat(list, ", "))
 end
 
 local function sanctions(name, lines, full)
@@ -59,17 +59,17 @@ local function sanctions(name, lines, full)
 		if not r.revoked and r.kind == "warn" then warnings = warnings + 1 end
 		local active = not r.revoked and r.expires > M.now()
 		if full or active then
-			local status = r.revoked and S("Corrigée par @1 le @2 — @3",
+			local status = r.revoked and S("Corrected by @1 on @2 — @3",
 				r.revoked.author, date(r.revoked.date), r.revoked.reason)
-				or (active and S("Active jusqu’au @1", date(r.expires)))
-				or (r.expires > r.date and S("Expirée le @1", date(r.expires))) or ""
-			lines[#lines+1] = S("N° @1 • @2 • @3 par @4 • @5", i, date(r.date), M.labels[r.kind], r.author, r.rule)
+				or (active and S("Active until @1", date(r.expires)))
+				or (r.expires > r.date and S("Expired on @1", date(r.expires))) or ""
+			lines[#lines+1] = S("#@1 • @2 • @3 by @4 • @5", i, date(r.date), M.labels[r.kind], r.author, r.rule)
 			lines[#lines+1] = r.reason .. " " .. status
 		end
 	end
-	lines[#lines+1] = S("@1 avertissement(s) • @2 entrée(s) locales", warnings, #records)
+	lines[#lines+1] = S("@1 warning(s) • @2 local record(s)", warnings, #records)
 	local ban, expires = M.external_ban(name)
-	if ban then lines[#lines+1] = S("Ban xban2 indépendant • fin @1", date(expires)) end
+	if ban then lines[#lines+1] = S("Separate xban2 ban • expiry @1", date(expires)) end
 end
 
 function M.profile(viewer, state, reveal)
@@ -84,12 +84,12 @@ function M.profile(viewer, state, reveal)
 	if state.tab == 1 then
 		local rtt = info and tonumber(info.avg_rtt)
 		local auth = core.get_auth_handler().get_auth(name) or {}
-		lines[#lines+1] = S("Dernière connexion • @1", date(record.last or auth.last_login))
-		lines[#lines+1] = S("Version @1 • protocole @2", M.version(record.version), record.protocol or "—")
+		lines[#lines+1] = S("Last login • @1", date(record.last or auth.last_login))
+		lines[#lines+1] = S("Version @1 • protocol @2", M.version(record.version), record.protocol or "—")
 		lines[#lines+1] = S("RTT @1 • VPN @2", rtt and ("%.0f ms"):format(rtt*1000) or "—",
-			session and session.vpn or S("non vérifié"))
+			session and session.vpn or S("unchecked"))
 		local alerts = session and session.alerts or {}
-		lines[#lines+1] = S("Alertes de session • @1", #alerts)
+		lines[#lines+1] = S("Session alerts • @1", #alerts)
 		if #alerts > 0 then lines[#lines+1] = alerts[#alerts].message end
 		sanctions(name, lines, false)
 	elseif state.tab == 2 then
@@ -97,7 +97,7 @@ function M.profile(viewer, state, reveal)
 	elseif state.tab == 3 then
 		for version, protocol in pairs(record.versions or {}) do
 			local action, label = M.classify(version)
-			lines[#lines+1] = S("@1 • protocole @2", M.version(version), protocol)
+			lines[#lines+1] = S("@1 • protocol @2", M.version(version), protocol)
 			if action then lines[#lines+1] = action .. " — " .. label end
 		end
 	elseif state.tab == 4 then
@@ -109,6 +109,6 @@ function M.profile(viewer, state, reveal)
 			if item.target == name and M.visible(item.author) then lines[#lines+1] = M.report_line(item) end
 		end
 	end
-	if #lines == 0 then return S("Aucune donnée pour cette rubrique.") end
+	if #lines == 0 then return S("No data in this section.") end
 	return table.concat(lines, "\n")
 end

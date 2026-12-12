@@ -61,8 +61,8 @@ local function read_action(fields)
 	for _, entry in ipairs(M.controls) do
 		if fields[entry[1]] then kind, label = entry[1], entry[2] break end
 	end
-	if fields.claim then kind, label = "claim", S("Prise en charge") end
-	if fields.close then kind, label = "close", S("Clôture du signalement") end
+	if fields.claim then kind, label = "claim", S("Claim report") end
+	if fields.close then kind, label = "close", S("Close report") end
 	if not kind then return end
 	local minutes = (fields.minutes or ""):match("^%d+$")
 	local timed = kind == "ban" or kind == "mute"
@@ -76,7 +76,7 @@ end
 
 function M.confirm_revoke(viewer, target, id, reason)
 	local state = {target=target, tab=2, page=1, filter="", session=M.online[target]}
-	local action = {kind="revoke", label=S("Corriger"), reason=reason, id=id}
+	local action = {kind="revoke", label=S("Correct"), reason=reason, id=id}
 	if not M.has(viewer, "ffa_manager") or not validate(viewer, state, action) then return false end
 	state.pending = action
 	show(viewer, state)
@@ -84,7 +84,7 @@ function M.confirm_revoke(viewer, target, id, reason)
 end
 
 local function invalid(viewer)
-	core.chat_send_player(viewer, S("Action refusée. Vérifiez la cible, les droits, le motif, le numéro et la durée."))
+	core.chat_send_player(viewer, S("Action denied. Check the target, privileges, reason, number and duration."))
 end
 
 function M.receive_dashboard(player, formname, fields)
@@ -96,7 +96,7 @@ function M.receive_dashboard(player, formname, fields)
 	views[viewer] = nil
 	if fields.quit or not M.has(viewer, "ffa_manager") then return true end
 	if state.expires <= M.now() then
-		core.chat_send_player(viewer, S("Formulaire expiré, relancez /ffa_mod."))
+		core.chat_send_player(viewer, S("Form expired. Run /ffa_mod again."))
 		return true
 	end
 	if state.pending then
@@ -106,7 +106,7 @@ function M.receive_dashboard(player, formname, fields)
 			if not validate(viewer, state, action) or not apply(viewer, state, action) then
 				invalid(viewer)
 			else
-				core.chat_send_player(viewer, S("Action enregistrée pour @1.", state.target))
+				core.chat_send_player(viewer, S("Action recorded for @1.", state.target))
 			end
 		end
 		show(viewer, state)
@@ -144,10 +144,10 @@ end
 core.register_on_player_receive_fields(M.receive_dashboard)
 core.register_on_leaveplayer(function(p) views[p:get_player_name()] = nil end)
 core.register_chatcommand("ffa_mod", {
-	privs={ffa_manager=true}, params="[pseudo]", description=S("Ouvrir le panel de modération"),
+	privs={ffa_manager=true}, params="[player]", description=S("Open the moderation dashboard"),
 	func=function(viewer, param)
 		if param ~= "" and (not param:match("^[%w_-]+$") or not known(param)) then
-			return false, S("Compte indisponible.")
+			return false, S("Account unavailable.")
 		end
 		show(viewer, {tab=1, page=1, filter="", target=param ~= "" and param or nil})
 		return true

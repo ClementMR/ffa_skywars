@@ -11,13 +11,13 @@ function M.page(rows, page)
 	table.sort(rows)
 	page = math.max(1, tonumber(page) or 1)
 	local start = (page - 1) * size + 1
-	if start > #rows then return true, S("Aucun résultat sur cette page.") end
+	if start > #rows then return true, S("No results on this page.") end
 	return true, S("Page @1/@2", page, math.ceil(#rows/size)) .. "\n" ..
 		table.concat(rows, "\n", start, math.min(start + size - 1, #rows))
 end
 
 function M.version(v)
-	return v and v ~= "" and v or S("inconnue")
+	return v and v ~= "" and v or S("unknown")
 end
 
 function M.observe_client(name, info, joining)
@@ -59,7 +59,7 @@ function M.client_counts()
 end
 
 local function line(name, v, p)
-	return S("@1 — @2 (protocole @3)", name, M.version(v), p)
+	return S("@1 — @2 (protocol @3)", name, M.version(v), p)
 end
 
 local function query(_, param)
@@ -68,7 +68,7 @@ local function query(_, param)
 	if cmd == "stats" then
 		page = arg
 		for v, count in pairs(M.client_counts()) do
-			rows[#rows+1] = S("@1 — @2 comptes uniques", M.version(v), count)
+			rows[#rows+1] = S("@1 — @2 unique accounts", M.version(v), count)
 		end
 	elseif cmd == "online" then
 		page = arg
@@ -84,7 +84,7 @@ local function query(_, param)
 				count = count + 1
 			end
 		end
-		return true, S("@1 comptes analysés. Voir /ffa_clients online.", count)
+		return true, S("@1 accounts scanned. See /ffa_clients online.", count)
 	elseif (cmd == "contains" or cmd == "exact" or cmd == "player") and arg ~= "" then
 		local value, n = arg:match("^(.-) #(%d+)$")
 		arg, page = value or arg, n or page
@@ -99,14 +99,14 @@ local function query(_, param)
 			end
 		end
 	else
-		return false, S("Voir /help ffa_clients.")
+		return false, S("See /help ffa_clients.")
 	end
 	return M.page(rows, page)
 end
 
 core.register_chatcommand("ffa_clients", {
 	privs={ffa_manager=true},
-	params="scan [joueur] | stats [page] | online [page] | contains <texte> | exact <version> | player <pseudo>",
-	description=S("Versions déclarées et protocoles des comptes"),
+	params="scan [player] | stats [page] | online [page] | contains <text> | exact <version> | player <player>",
+	description=S("Reported versions and protocols by account"),
 	func=query,
 })

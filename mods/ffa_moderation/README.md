@@ -1,5 +1,8 @@
 # Modération FFA SkyWars
 
+L’interface, l’aide des commandes, les réglages et les messages du mod sont en anglais.
+Le mod ne livre aucun fichier de traduction. Le dictionnaire de filtrage reste multilingue.
+
 Le jeu charge automatiquement ce mod serveur avec Luanti 5.18. Copier les réglages
 souhaités de minetest.conf.example dans le minetest.conf **du serveur**, puis redémarrer.
 Les surcharges en jeu du monde (ModStorage) priment sur ce fichier, puis viennent les

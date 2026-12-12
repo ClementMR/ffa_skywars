@@ -33,12 +33,12 @@ local function apply(name, session, ip, result, policy)
 	if M.online[name] ~= session then return end
 	local info = core.get_player_information(name)
 	if not info or M.ip(info.address) ~= ip then return end
-	session.vpn = result or S("indisponible")
+	session.vpn = result or S("unavailable")
 	if result ~= "VPN" and result ~= "proxy" then return end
 	if policy == "kick" then
-		M.sanction(name, "kick", "FFA", S("Connexion VPN ou proxy refusée. Contactez le staff."), "vpn")
+		M.sanction(name, "kick", "FFA", S("VPN or proxy connection denied. Contact staff."), "vpn")
 	else
-		M.alert(name, S("Adresse signalée (@1), à vérifier.", result))
+		M.alert(name, S("Flagged address (@1), review required.", result))
 	end
 end
 
@@ -51,12 +51,12 @@ function M.vpn_checker(send, policy, reserve)
 		if exceptions[ip] or exceptions[name] then session.vpn = S("exception") return end
 		local item = cache[ip]
 		if item and item.expires > M.now() then return apply(name, session, ip, item.result, policy) end
-		session.vpn = S("en attente")
+		session.vpn = S("pending")
 		if pending[ip] then
 			pending[ip].sessions[name] = session
 			return
 		end
-		if not reserve() then session.vpn = S("quota atteint") return end
+		if not reserve() then session.vpn = S("quota reached") return end
 		local task = {sessions={[name]=session}, deadline=M.now()+timeout}
 		pending[ip] = task
 		local function finish(response)
@@ -79,7 +79,7 @@ return function(http)
 	M.http_available = http ~= nil
 	if mode ~= "alert" and mode ~= "kick" then return end
 	if not http or not key:match("^[%w_%-]+$") then
-		core.log("warning", "[ffa_moderation] VPN désactivé (HTTP ou clé indisponible)")
+		core.log("warning", "[ffa_moderation] VPN disabled (HTTP or API key unavailable)")
 		return
 	end
 	local check = M.vpn_checker(function(ip, callback)

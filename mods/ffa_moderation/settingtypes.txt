@@ -4,3 +4,13 @@ ffa_mod_name_allow (Exceptions exactes de pseudos) string
 ffa_mod_ip_enabled (Limiter les inscriptions) bool true
 ffa_mod_ip_max (Comptes distincts par IP) int 5 1 10000
 ffa_mod_reservation (Réservation en secondes) int 90 10 600
+ffa_mod_chat (Filtrer le chat) bool true
+ffa_mod_strikes (Infractions avant suspension) int 3 1 100
+ffa_mod_period (Fenêtre des infractions en secondes) int 604800 1 31536000
+ffa_mod_ban (Durée de suspension en secondes) int 86400 1 31536000
+ffa_mod_caps (Lettres majuscules minimum) int 6 1 100
+ffa_mod_repeats (Répétitions admises) int 3 1 30
+ffa_mod_repeat_window (Fenêtre des répétitions en secondes) int 10 1 120
+ffa_mod_rate (Messages par fenêtre) int 6 1 50
+ffa_mod_window (Fenêtre de débit en secondes) int 4 1 60
+ffa_mod_mute (Silence en secondes) int 30 1 3600

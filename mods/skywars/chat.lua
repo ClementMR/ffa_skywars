@@ -90,7 +90,9 @@ core.send_join_message = function(name)
 	end)
 end
 
-core.register_on_chat_message(function(name, message)
+function skywars.chat_message(name, message)
+	if message:sub(1, 1) == "/" then return false end
+	if ffa_moderation.block_chat(name, message) then return true end
 	if is_admin(name) then
 		core.chat_send_all(C(admin_color, "[Admin] ") .. core.format_chat_message(name, message))
 		return true
@@ -101,4 +103,6 @@ core.register_on_chat_message(function(name, message)
 
 	core.chat_send_all(C(player_color, "[Player] ") .. core.format_chat_message(name, message))
 	return true
-end)
+end
+
+core.register_on_chat_message(skywars.chat_message)

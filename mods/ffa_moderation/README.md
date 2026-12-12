@@ -82,3 +82,14 @@ entrée, y compris pour corriger l’historique d’un kick. Les autres restent 
 Les expirations sont absolues en UTC. Protéger l’accès au monde et aux journaux.
 Tester aussi avec `./utils/test_moderation.ps1 -Xban2 chemin/vers/xban2`.
 Le script vérifie deux démarrages du même monde temporaire.
+
+## Chat public
+
+Actif avant l’unique diffusion SkyWars. Commandes et messages système restent au
+moteur. shout et les mutes locaux sont contrôlés même si ffa_mod_chat est désactivé.
+Dans l’ordre, contenu confirmé (deux kicks puis ban de 24 h à la troisième faute
+sur 7 jours glissants, nouveau cycle après ban), ambiguïté (reformuler sans point),
+six majuscules sans minuscule (explication privée), quatrième répétition en dix
+secondes même intercalée (kick), puis rafale (six messages en quatre secondes,
+avertissement puis mute de 30 s). Compteurs par compte. Seules les empreintes des
+messages récents sont stockées pour le débit, jamais leur texte.

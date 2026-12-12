@@ -188,3 +188,15 @@ petites marches, les positions déjà imbriquées, les trajets trop longs, les �
 verticaux importants, les zones inconnues et les joueurs disposant de noclip.
 La ligne droite estimée peut couper un virage et une porte peut changer d’état
 entre deux mesures. La géométrie passée est inconnue. Vérifier en spectateur.
+
+## Signalements privés
+
+`/report <joueur en ligne> <motif>` confirme le dépôt en privé. Limite de 160 octets
+UTF-8 et d’un envoi par minute par auteur. Un seul dossier ouvert par paire
+auteur/cible. Aucun seuil ne sanctionne le joueur signalé.
+
+Avec ffa_manager, `/ffa_reports [list|closed] [page]` affiche les dossiers ouverts
+ou clos. `/ffa_reports claim <numéro>` attribue le dossier. Son responsable
+(ou un responsable doté aussi de ffa_config) utilise
+`/ffa_reports close <numéro> <motif>`. Les dossiers clos sont purgés après
+30 jours par défaut, au démarrage puis toutes les heures.

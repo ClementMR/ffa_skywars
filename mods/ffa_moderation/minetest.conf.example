@@ -31,3 +31,6 @@ ffa_mod_alert_delay = 20
 ffa_mod_fly = observe
 ffa_mod_airtime = 2.5
 ffa_mod_noclip = observe
+ffa_mod_report_delay = 60
+ffa_mod_report_length = 160
+ffa_mod_report_days = 30

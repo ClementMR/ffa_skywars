@@ -31,3 +31,6 @@ ffa_mod_alert_delay (Intervalle des alertes en secondes) int 20 5 600
 ffa_mod_fly (Contrôle du vol) enum observe off,observe,return,kick
 ffa_mod_airtime (Durée aérienne minimale en secondes) float 2.5 1 15
 ffa_mod_noclip (Contrôle des traversées) enum observe off,observe
+ffa_mod_report_delay (Délai de signalement en secondes) int 60 1 3600
+ffa_mod_report_length (Motif maximal en octets) int 160 10 300
+ffa_mod_report_days (Conservation après clôture en jours) int 30 1 365

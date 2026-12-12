@@ -157,12 +157,56 @@ return function(stats)
 		return profile[field] or 0
 	end
 
+	local function ahead(a, b)
+		if a.value ~= b.value then return a.value > b.value end
+		local left, right = a.name:lower(), b.name:lower()
+		if left ~= right then return left < right end
+		return a.name < b.name
+	end
+
+	-- Keep only the visible kill leaders. Normal kills cost at most one
+	-- pass over the top 20, independent of the number of offline profiles.
+	local leaders
+	local function update_leaders(name, value)
+		local entry = {name = name, value = value}
+		for i, other in ipairs(leaders) do
+			if other.name == name then
+				table.remove(leaders, i)
+				break
+			end
+		end
+		local i = #leaders + 1
+		while i > 1 and ahead(entry, leaders[i - 1]) do i = i - 1 end
+		if i <= stats.leaderboard_size then
+			table.insert(leaders, i, entry)
+			leaders[stats.leaderboard_size + 1] = nil
+		end
+	end
+
+	function stats.api.get_kill_leader_rank(name)
+		if stats.get_value(name, "kills") == 0 then return end
+		if not leaders then
+			leaders = {}
+			for other, profile in pairs(profiles) do
+				if profile.kills > 0 then update_leaders(other, profile.kills) end
+			end
+		end
+		for rank, entry in ipairs(leaders) do
+			if entry.name == name then return rank end
+		end
+	end
+
 	function stats.set_value(name, field, value)
 		local profile = stats.get_profile(name, true)
 		if not profile or not stats.stat_fields[field] then
 			return false
 		end
-		profile[field] = stats.integer(value)
+		value = stats.integer(value)
+		if field == "kills" and leaders and value ~= profile.kills then
+			-- A staff reset may promote a player outside the cached board.
+			if value < profile.kills then leaders = nil else update_leaders(name, value) end
+		end
+		profile[field] = value
 		dirty_profiles[name] = true
 		return true
 	end
@@ -172,9 +216,7 @@ return function(stats)
 		if not profile or not stats.stat_fields[field] then
 			return false
 		end
-		profile[field] = math.min(stats.max_value, profile[field] + stats.integer(amount))
-		dirty_profiles[name] = true
-		return true
+		return stats.set_value(name, field, profile[field] + stats.integer(amount))
 	end
 
 	function stats.format_duration(seconds)
@@ -207,12 +249,7 @@ return function(stats)
 			end
 		end
 
-		table.sort(board, function(a, b)
-			if a.value == b.value then
-				return a.name:lower() < b.name:lower()
-			end
-			return a.value > b.value
-		end)
+		table.sort(board, ahead)
 		return board
 	end
 

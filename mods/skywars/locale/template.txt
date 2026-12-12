@@ -28,5 +28,3 @@ Be respectful. Harassment, hate speech, and spam are not allowed.=
 Do not evade bans or punishments with alternate accounts.=
 Do not build outside the active map or deliberately disrupt map management.=
 Report bugs and exploits to the staff; do not abuse them.=
-@1 joined the game.=
-Online players: @1=

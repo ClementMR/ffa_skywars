@@ -1,0 +1,3 @@
+player_chat_places = 10
+player_chat_min_kills = 1
+player_chat_veteran_hours = 100

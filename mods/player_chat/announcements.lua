@@ -20,11 +20,11 @@ end
 
 local function last_login(name)
 	local timestamp = last_logins[name]
-	if not timestamp then
+	if not timestamp or timestamp <= 0 then
 		return nil
 	end
 
-	local diff = os.time() - timestamp
+	local diff = math.max(0, os.time() - timestamp)
 
 	local time
 	if diff < 60 then
@@ -49,20 +49,6 @@ core.register_on_leaveplayer(function(player)
 	last_logins[player:get_player_name()] = nil
 end)
 
-local function is_admin(name)
-	return core.get_player_privs(name).creative or
-		core.get_player_privs(name).protection_bypass
-end
-
-local function is_manager(name)
-	local privs = core.get_player_privs(name)
-	return privs.ffa_manager or privs.moderation_manager
-end
-
-local admin_color = "#D10000"
-local manager_color = "#D100D1"
-local player_color = "#00D100"
-
 local leave_message = core.send_leave_message
 core.send_leave_message = function(name, timed_out)
 	if moderation.visible(name) then leave_message(name, timed_out) end
@@ -82,48 +68,13 @@ core.get_server_status = function(name, joined)
 end
 
 core.send_join_message = function(name)
+	local joining = core.get_player_by_name(name)
 	core.after(0.1, function()
-		if not core.get_player_by_name(name) or not moderation.visible(name) then
-			return
-		end
+		if not joining or core.get_player_by_name(name) ~= joining or not moderation.visible(name) then return end
+		local tag = player_chat.tag(name)
+		core.chat_send_all("*** " .. S("@1 joined the game.", C(tag and tag.color or "#4ADE80", name)))
 
-		local details = ""
-
-		local rtt = rtt_details(core.get_player_information(name))
-		if rtt then
-			details = rtt
-		end
-
-		local seen = last_login(name)
-		if seen then
-			details = details .. seen
-		end
-
-		local color = player_color
-		if is_admin(name) then
-			color = admin_color
-		elseif is_manager(name) then
-			color = manager_color
-		end
-
-		local text = S("@1 joined the game.", C(color, name))
-		core.chat_send_all("*** " .. text .. details)
+		local details = (rtt_details(core.get_player_information(name)) or "") .. (last_login(name) or "")
+		if details ~= "" then core.chat_send_player(name, S("Welcome, @1", name) .. details) end
 	end)
 end
-
-function skywars.chat_message(name, message)
-	if message:sub(1, 1) == "/" then return false end
-	if moderation.block_chat(name, message) then return true end
-	if is_admin(name) then
-		core.chat_send_all(C(admin_color, "[Admin] ") .. core.format_chat_message(name, message))
-		return true
-	elseif is_manager(name) then
-		core.chat_send_all(C(manager_color, "[Manager] ") .. core.format_chat_message(name, message))
-		return true
-	end
-
-	core.chat_send_all(C(player_color, "[Player] ") .. core.format_chat_message(name, message))
-	return true
-end
-
-core.register_on_chat_message(skywars.chat_message)

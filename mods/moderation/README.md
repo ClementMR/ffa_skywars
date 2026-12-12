@@ -99,7 +99,7 @@ Le script vérifie deux démarrages du même monde temporaire.
 
 ## Chat public
 
-Actif avant l’unique diffusion SkyWars. Commandes et messages système restent au
+Actif avant l’unique diffusion par [player_chat](../player_chat/README.md). Commandes et messages système restent au
 moteur. shout et les mutes locaux sont contrôlés même si moderation_chat est désactivé.
 Dans l’ordre, contenu confirmé (deux kicks puis ban de 24 h à la troisième faute
 sur 7 jours glissants, nouveau cycle après ban), ambiguïté (reformuler sans point),

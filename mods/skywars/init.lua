@@ -12,7 +12,6 @@ local files = {
     "maps",
     "map_editor",
     "player",
-	"chat",
     "death_bound",
     "nodes",
     "items",

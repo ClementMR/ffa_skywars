@@ -2,6 +2,14 @@
 local M = moderation
 local function pass(step) core.log("action", "PASS " .. step) end
 local ready, running
+local broadcast, joins = core.chat_send_all, 0
+rawset(core, "chat_send_all", function(text)
+	if text:find("joined the game", 1, true) then
+		assert(not text:find("RTT") and not text:find("Last seen"))
+		joins = joins + 1
+	end
+	return broadcast(text)
+end)
 local spawn = vector.new(0, 10.5, 0)
 core.after(0, function()
 	core.emerge_area(vector.new(-16,0,-16), vector.new(16,24,16), function(_, _, left)
@@ -28,6 +36,10 @@ local function match()
 	local accounts = M.read("accounts:" .. M.ip_key("127.0.0.1"), {})
 	assert(accounts.Runner and accounts.Observer)
 	pass("authentication and IP reservations")
+	assert(joins == 2, "Expected one public announcement per player, got " .. joins)
+	rawset(core, "chat_send_all", broadcast)
+	assert(player_chat.prefix("Runner") == "")
+	pass("join announcements and plain chat")
 	a:set_pos(spawn)
 	b:set_pos(vector.offset(spawn, 2, 0, 0))
 	core.change_player_privs("Observer", {moderation_manager=true, moderation_sanction=true, moderation_ip=true})
@@ -53,6 +65,9 @@ local function match()
 	end)
 	core.after(6, function()
 		b:set_hp(0)
+		assert(core.strip_colors(player_chat.prefix("Runner")) == "[#1 Kills] ")
+		assert(core.strip_colors(player_chat.prefix("Observer")) == "[Manager] ")
+		pass("chat badges after a PvP kill")
 		b:respawn()
 		assert(b:get_hp() > 0 and not M.motion.Observer.prev)
 		pass("respawn")

@@ -4,11 +4,11 @@ local all, tell, privs = core.chat_send_all, core.chat_send_player, core.get_pla
 local check = core.check_player_privs
 rawset(core, "chat_send_all", function(text) sent[#sent+1] = core.strip_colors(text) end)
 rawset(core, "chat_send_player", function(_, text) private[#private+1] = text end)
-rawset(core, "get_player_privs", function(n) return {creative=n=="Adm", moderation_manager=n=="Mgr"} end)
+rawset(core, "get_player_privs", function(n) return {server=n=="Adm", moderation_manager=n=="Mgr"} end)
 rawset(core, "check_player_privs", function(n) return n ~= "NoVoice" end)
 local now = 1000000
 M.now = function() return now end
-local chat = skywars.chat_message
+local chat = player_chat.chat_message
 for _, n in ipairs({"Adm","Mgr","User","Other","Abuse","Burst","Muted","NoVoice"}) do
 	M.write("sanctions:" .. n)
 	M.write("spam:" .. n)
@@ -20,7 +20,8 @@ assert(#sent == 0 and not M.read("spam:User"))
 chat("Adm", "GG")
 chat("Mgr", "OK")
 chat("User", "123456")
-assert(#sent == 3 and sent[1]:find("Admin") and sent[2]:find("Manager") and sent[3]:find("Player"))
+assert(#sent == 3 and sent[1]:find("Admin") and sent[2]:find("Manager"))
+assert(sent[3] == core.strip_colors(core.format_chat_message("User", "123456")))
 for _, text in ipairs({"salut","hello","Salût","salut","salut"}) do chat("User", text) end
 chat("Other", "salut")
 assert(#sent == 8 and M.history("User")[1].rule == "repeat" and #M.history("Other") == 0)

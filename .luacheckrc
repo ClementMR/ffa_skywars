@@ -1,6 +1,8 @@
 unused_args = false
 
 globals = {
+    "player_chat",
+    "moderation",
     "skywars",
     "visible_wielditem",
     "armor",
@@ -13,6 +15,7 @@ globals = {
 }
 
 read_globals = {
+    "player_stats",
     "DIR_DELIM", "INIT",
 
     "minetest", "core",

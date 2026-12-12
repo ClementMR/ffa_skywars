@@ -52,6 +52,7 @@ throwables.register_projectile("throwables:thrown_ender_pearl", {
 			return
 		end
 		player:add_velocity(vector.multiply(player:get_velocity(), -1))
+		if core.global_exists("moderation") then moderation.grace(player) end
 		player:set_pos(pos)
 		core.sound_play("enderpearl_teleport", {pos = pos, max_hear_distance = 16}, true)
 		if hit.type == "node" then

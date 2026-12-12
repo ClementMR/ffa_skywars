@@ -1,0 +1,38 @@
+moderation_names (Check player names before login) bool false
+moderation_reserved (Reserved names) string admin,administrator,moderator,moderateur,manager,staff
+moderation_name_allow (Exact name exceptions) string
+moderation_ip_enabled (Limit new accounts) bool true
+moderation_ip_max (Distinct accounts per IP) int 5 1 10000
+moderation_reservation (Reservation timeout in seconds) int 90 10 600
+moderation_chat (Moderate public chat) bool true
+moderation_strikes (Strikes before suspension) int 3 1 100
+moderation_period (Strike window in seconds) int 604800 1 31536000
+moderation_ban (Suspension duration in seconds) int 86400 1 31536000
+moderation_caps (Minimum uppercase letters) int 6 1 100
+moderation_repeats (Allowed repetitions) int 3 1 30
+moderation_repeat_window (Repeat window in seconds) int 10 1 120
+moderation_rate (Messages per window) int 6 1 50
+moderation_window (Rate window in seconds) int 4 1 60
+moderation_mute (Mute duration in seconds) int 30 1 3600
+moderation_page (Command page size) int 10 1 25
+moderation_blacklist (Disallowed client builds) enum kick off,alert,kick
+moderation_profile_delay (Seconds before rechecking a suspected automated client) int 5 2 30
+moderation_vpn (VPN checks - start with alert) enum off off,alert,kick
+moderation_vpn_key (Private ipapi.is key) string
+moderation_vpn_ttl (VPN cache time in seconds) int 3600 60 86400
+moderation_vpn_timeout (HTTP timeout in seconds) int 5 1 15
+moderation_vpn_quota (Daily requests in UTC) int 900 1 1000
+moderation_vpn_allow (VPN exceptions) string
+moderation_fast (Movement speed checks) enum observe off,observe,return,kick
+moderation_sample (Sampling interval in seconds) float 0.25 0.1 0.5
+moderation_speed_margin (Speed tolerance) float 1.65 1.1 4
+moderation_grace (Grace period in seconds) float 3 1 10
+moderation_threshold (Minimum anomaly score) int 4 3 20
+moderation_alert_delay (Alert cooldown in seconds) int 20 5 600
+moderation_fly (Flight checks) enum observe off,observe,return,kick
+moderation_airtime (Minimum airborne time in seconds) float 2.5 1 15
+moderation_noclip (Solid obstacle checks) enum observe off,observe
+moderation_report_delay (Report cooldown in seconds) int 60 1 3600
+moderation_report_length (Maximum reason length in bytes) int 160 10 300
+moderation_report_days (Closed report retention in days) int 30 1 365
+moderation_form_ttl (Dashboard timeout in seconds) int 120 15 600

@@ -1,0 +1,18 @@
+{
+	"words": {
+		"fr": ["abruti","baise","batard","bougnoule","branlette","branleur","branleuse","con","connard","connards","connasse","connasses","conne","couilles","crétin","débile","enculé","enculée","enculés","enfoiré","enfoirée","fdp","filsdepute","foutre","merde","merdeuse","merdeux","nique","niquetamère","ntm","nègre","négro","pd","prostituée","putain","pute","putes","pédé","pétasse","salaud","salecon","salopard","salope","salopes","suceur","suceuse","tagueule","tg"],
+		"en": ["anal","arsehole","asshole","bastard","bitch","bitches","blowjob","bullshit","cock","cocksucker","cumshot","cunt","dick","dickhead","douchebag","dumbass","faggot","fuck","fucked","fucker","fucking","fuckoff","handjob","hentai","idiot","kys","motherfucker","motherfuckers","nigga","nigger","onlyfans","porn","pornhub","porno","pornography","prick","pussy","rape","retard","shit","shithead","shitty","slut","wanker","whore","xnxx","xvideos"],
+		"es": ["bastardo","cabron","cabrona","cabrones","capullo","chupapollas","cojones","coño","culero","follar","gilipollas","hijaputa","hijodeputa","hijoputa","idiota","imbécil","joder","jodete","mamada","mamón","marica","mariconazo","maricón","mierda","pendeja","pendejo","pendejos","puta","putas","puto","putos","soplapollas","verga","zorra"],
+		"pt": ["arrombada","arrombado","babaca","boceta","buceta","cacete","caralho","corno","cuzão","desgraçado","escroto","filhadaputa","filhodaputa","fodase","foder","fodido","merda","otário","palhaço","paneleiro","piranha","porra","vadia","vagabunda","viado"],
+		"de": ["arsch","arschficker","arschlecker","arschloch","arschlöcher","bastardsohn","drecksau","fick","fickdich","ficken","fotze","gefickt","hackfresse","hure","hurensohn","hurensöhne","miststück","nutte","scheiße","schlampe","schwanzlutscher","schweinehund","schwuchtel","vollidiot","wichser"],
+		"it": ["bastarda","bocchino","cazzata","cazzo","cazzone","coglione","coglioni","cornuto","culattone","fanculo","figliodiputtana","fottere","fottiti","imbecille","minchia","pompino","porcodio","puttana","puttane","stronza","stronzi","stronzo","troia","vaffanculo"],
+		"ru": ["blyat","pizda","suka","блядина","блядство","блядь","блять","гандон","говно","говнюк","гондон","дебил","дерьмо","долбоёб","ебанутый","ебаный","ебать","засранец","идиот","мразь","мудак","нахуй","охуеть","пидор","пидорас","пизда","пиздец","пиздюк","порно","порнуха","сука","суки","сукинсын","урод","хуесос","хуй","хуйло","шлюха"],
+		"nl": ["hoerenloper","hufter","klootzak","matennaaier","oetlul","paardelul","rothoer","rotzak","rukhond","teringlijer"],
+		"pl": ["jebany","jebać","kurwa","kurwy","kutas","pierdolić","pojebany","popierdolony","skurwysyn"],
+		"sv": ["discofitta","fitta","knulla","rövhål","rövknulla","snedfitta","subba"],
+		"cs": ["hajzl","kokot","kokotina","kunda","mamrd","mrdka","píčus","zkurvysyn","čurák"],
+		"da": ["bøsserøv","fissehår","hestepik","piksutteri","røvhul"]
+	},
+	"name_contains": ["porn","порно","xvideos","xnxx","hentai","fuck","nigger","connard","salope","encule"],
+	"ambiguous": ["pd","tg","con","dick","cock","pussy","anal","prick","suka","rape","baise","pute","merde","foutre"]
+}

@@ -77,8 +77,9 @@ son propre contrôle de connexion. get_info sert uniquement à consulter le stat
 externe, jamais à modifier sa base ou à afficher les alias.
 
 Le staff voit le mécanisme et le numéro par compte. Avec ffa_manager et
-ffa_sanction, `/ffa_revoke <pseudo> <numéro> <motif>` annule uniquement cette
-entrée, y compris pour corriger l’historique d’un kick. Les autres restent valides.
+ffa_sanction, `/ffa_revoke <pseudo> <numéro> <motif>` propose de confirmer dans
+le panel l’annulation de cette seule entrée, y compris pour corriger l’historique
+d’un kick. Les autres restent valides.
 Les expirations sont absolues en UTC. Protéger l’accès au monde et aux journaux.
 Tester aussi avec `./utils/test_moderation.ps1 -Xban2 chemin/vers/xban2`.
 Le script vérifie deux démarrages du même monde temporaire.
@@ -200,3 +201,62 @@ ou clos. `/ffa_reports claim <numéro>` attribue le dossier. Son responsable
 (ou un responsable doté aussi de ffa_config) utilise
 `/ffa_reports close <numéro> <motif>`. Les dossiers clos sont purgés après
 30 jours par défaut, au démarrage puis toutes les heures.
+
+## Panel de modération
+
+Ouvrir `/ffa_mod [pseudo]` avec ffa_manager. Le panneau affiche sept comptes par
+page, les connectés d’abord. Rechercher une partie du pseudo puis choisir à gauche.
+La fiche reste sur la même cible même si le filtre ou l’ordre change. Les onglets
+affichent la session, les sanctions datées, les versions, les alertes et les
+signalements. Les zones de détail se font défiler. Les deux derniers onglets
+limitent la liste de gauche aux comptes avec alertes ou dossiers ouverts.
+
+| Privilège | Usage |
+| --- | --- |
+| ffa_manager | Consultation, tests, signalements |
+| ffa_sanction | En plus de ffa_manager, avertissement, mute, kick, ban et correction |
+| ffa_config | Configuration, dont la liste noire avec ffa_manager |
+| ffa_ip | Révélation ponctuelle dans le panel avec ffa_manager, plafonds avec ffa_config |
+
+Saisir un motif (160 octets au maximum) et, pour le silence ou le ban, une durée
+entière de 1 à 525 600 minutes. Avertir et expulser exigent une session active.
+Pour lever une sanction locale, saisir le numéro de l’historique, le motif et
+choisir Corriger. Vérifier la cible et la portée avant de confirmer. L’onglet
+Signalements utilise le numéro du dossier. Une fiche est valable deux minutes
+et un changement de session invalide la confirmation.
+
+L’IP est masquée, même dans /info. Le bouton IP montre uniquement l’adresse
+courante, les comptes enregistrés depuis cette adresse et les sessions visibles
+correspondantes. Une adresse partagée ne prouve aucune identité. La révélation
+est journalisée sans adresse et disparaît à l’action suivante. Les joueurs
+en vanish sont exclus des affichages du mod et des annonces SkyWars. Les listes
+natives du protocole et les mods externes conservent leurs propres règles.
+Limiter l’accès aux journaux (le moteur en mode verbose peut enregistrer les
+paramètres des commandes), aux sauvegardes, aux motifs et au minetest.conf privé.
+Ne pas mettre de données sensibles dans les motifs.
+
+## Mise en service et retour arrière
+
+1. Sauvegarder le monde et sa configuration. Tester la restauration sur une copie.
+2. Examiner les comptes via /ffa_names audit. Tester les règles de chat et les
+   versions avec le staff. Pour un essai prudent, mettre ffa_mod_chat à false,
+   ffa_mod_ip_enabled à false et ffa_mod_blacklist à alert.
+3. Activer les contrôles progressivement. Garder les mouvements en observation
+   pendant plusieurs parties avec sprint, perles, combats et latence variable.
+4. En cas d’erreur, corriger la sanction concernée, retirer les surcharges IP
+   et exceptions inutiles, repasser le contrôle à off ou false puis redémarrer.
+   Pour retirer tout le module, restaurer le jeu complet antérieur et sa
+   configuration, SkyWars dépend du mod. Les données ModStorage restent dans
+   le monde. Restaurer une sauvegarde du monde effacerait les parties ultérieures.
+
+## Essai à deux clients
+
+Avec Luanti Windows RUN_IN_PLACE, depuis la racine du jeu dans PowerShell 7,
+lancer `./utils/test_moderation_pvp.ps1`. Le script utilise uniquement 127.0.0.1
+sur le port 39875, crée un monde temporaire, deux installations clientes de test
+en 800 × 600 et des comptes fictifs. Il vérifie l’authentification, les dimensions
+du panel, les multiplicateurs de sprint, un coup PvP, les impacts des deux perles,
+la réapparition et l’absence d’alertes. Les événements sont pilotés côté serveur.
+L’option -Preview maintient le panel ouvert 50 s après la partie. Les processus
+de test sont fermés automatiquement. Supprimer ensuite les seuls dossiers
+temporaires indiqués par les scripts si les journaux ne sont plus nécessaires.

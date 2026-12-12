@@ -34,3 +34,4 @@ ffa_mod_noclip (Contrôle des traversées) enum observe off,observe
 ffa_mod_report_delay (Délai de signalement en secondes) int 60 1 3600
 ffa_mod_report_length (Motif maximal en octets) int 160 10 300
 ffa_mod_report_days (Conservation après clôture en jours) int 30 1 365
+ffa_mod_form_ttl (Validité du panel en secondes) int 120 15 600

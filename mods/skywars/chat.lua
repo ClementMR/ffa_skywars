@@ -1,3 +1,5 @@
+-- Luanti exposes these hooks for custom status and join/leave announcements.
+-- luacheck: globals core.send_join_message core.send_leave_message core.get_server_status
 local S = core.get_translator(core.get_current_modname())
 local C = core.colorize
 
@@ -39,12 +41,12 @@ local function last_login(name)
 		.. C("#38BDF8", time)
 end
 
-core.register_on_joinplayer(function(player, last_login)
-	last_logins[player:get_player_name()] = last_login
+core.register_on_joinplayer(function(player, previous_login)
+	last_logins[player:get_player_name()] = previous_login
 end)
 
-core.register_on_leaveplayer(function(player, last_login)
-	last_logins[player:get_player_name()] = last_login
+core.register_on_leaveplayer(function(player)
+	last_logins[player:get_player_name()] = nil
 end)
 
 local function is_admin(name)
@@ -60,9 +62,27 @@ local admin_color = "#D10000"
 local manager_color = "#D100D1"
 local player_color = "#00D100"
 
+local leave_message = core.send_leave_message
+core.send_leave_message = function(name, timed_out)
+	if ffa_moderation.visible(name) then leave_message(name, timed_out) end
+end
+
+local status = core.get_server_status
+core.get_server_status = function(name, joined)
+	local message = status(name, joined)
+	if not message or message == "" then return message end
+	local visible, hidden = {}, false
+	for _, player in ipairs(core.get_connected_players()) do
+		local other = player:get_player_name()
+		if ffa_moderation.visible(other) then visible[#visible+1] = other else hidden = true end
+	end
+	if hidden then return S("Online players: @1", table.concat(visible, ", ")) end
+	return message
+end
+
 core.send_join_message = function(name)
 	core.after(0.1, function()
-		if not core.get_player_by_name(name) then
+		if not core.get_player_by_name(name) or not ffa_moderation.visible(name) then
 			return
 		end
 

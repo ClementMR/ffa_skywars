@@ -42,7 +42,7 @@ core.register_chatcommand("ffa_names", {
 		local matches = {}
 		for account in auth.iterate() do
 			local rule = M.name_issue(account)
-			if rule then matches[#matches + 1] = account .. " — " .. rule end
+			if rule and M.visible(account) then matches[#matches + 1] = account .. " — " .. rule end
 		end
 		table.sort(matches)
 		local start = (math.max(1, tonumber(page) or 1) - 1) * 10 + 1

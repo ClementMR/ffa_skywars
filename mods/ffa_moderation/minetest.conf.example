@@ -34,3 +34,4 @@ ffa_mod_noclip = observe
 ffa_mod_report_delay = 60
 ffa_mod_report_length = 160
 ffa_mod_report_days = 30
+ffa_mod_form_ttl = 120

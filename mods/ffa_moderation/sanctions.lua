@@ -99,9 +99,8 @@ core.register_chatcommand("ffa_revoke", {
 	description = S("Corriger uniquement une sanction locale"),
 	func = function(author, param)
 		local name, id, reason = param:match("^(%S+) (%d+) (.+)$")
-		if name and M.visible(name) and #reason <= 160 and not reason:find("%c")
-				and M.revoke(name, tonumber(id), author, reason) then
-			return true, S("Correction enregistrée.")
+		if name and name:match("^[%w_-]+$") and M.confirm_revoke(author, name, tonumber(id), reason) then
+			return true
 		end
 		return false, S("Sanction introuvable, déjà corrigée ou motif invalide.")
 	end,

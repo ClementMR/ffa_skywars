@@ -1,5 +1,4 @@
-moderation_names = false
-moderation_reserved = admin,administrator,moderator,moderateur,manager,staff
+moderation_names = falsef
 moderation_name_allow =
 moderation_ip_enabled = true
 moderation_ip_max = 5

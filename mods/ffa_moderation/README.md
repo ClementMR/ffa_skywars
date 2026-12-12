@@ -66,3 +66,19 @@ Exiger ensemble ffa_config et ffa_ip pour `/ffa_iplimit status|on|off`,
 `set <1..10000>`, `allow <ip> <nombre|unlimited>`, `remove <ip>` et `check <ip>`.
 `/ffa_iplimit reset` retire les deux réglages globaux du monde, les exceptions
 demeurent jusqu’à remove. Les commandes de gestion ne publient pas l’adresse.
+
+## Sanctions locales et xban2
+
+Installer xban2 séparément si désiré. Référence vérifiée
+[xban2 03867f5](https://github.com/minetest-mods/xban2/blob/03867f560c917df93c09655e5e4914a318f3653b/init.lua#L81-L132).
+ban_player ajoute l’IP du joueur connecté, partage la fiche et expulse les alias.
+Toutes les sanctions FFA restent donc locales, par pseudo exact. xban2 conserve
+son propre contrôle de connexion. get_info sert uniquement à consulter le statut
+externe, jamais à modifier sa base ou à afficher les alias.
+
+Le staff voit le mécanisme et le numéro par compte. Avec ffa_manager et
+ffa_sanction, `/ffa_revoke <pseudo> <numéro> <motif>` annule uniquement cette
+entrée, y compris pour corriger l’historique d’un kick. Les autres restent valides.
+Les expirations sont absolues en UTC. Protéger l’accès au monde et aux journaux.
+Tester aussi avec `./utils/test_moderation.ps1 -Xban2 chemin/vers/xban2`.
+Le script vérifie deux démarrages du même monde temporaire.

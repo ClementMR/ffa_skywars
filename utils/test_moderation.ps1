@@ -1,7 +1,8 @@
-param([string]$Luanti = "../../bin/luanti.exe")
+param([string]$Luanti = "../../bin/luanti.exe", [string]$Xban2)
 $ErrorActionPreference = 'Stop'
 $world = Join-Path ([IO.Path]::GetTempPath()) ("ffa-test-" + [guid]::NewGuid())
 $runner = New-Item -ItemType Directory -Path "$world/worldmods/ffa_test"
+if ($Xban2) { Copy-Item -LiteralPath $Xban2 -Destination "$world/worldmods/xban2" -Recurse }
 Set-Content "$world/world.mt" "gameid = ffa_skywars`nbackend = sqlite3`nauth_backend = sqlite3`nplayer_backend = sqlite3`nmod_storage_backend = sqlite3"
 Set-Content "$world/test.conf" "bind_address = 127.0.0.1`nserver_announce = false`nport = 39874`nmg_name = singlenode"
 Set-Content "$runner/mod.conf" "name = ffa_test`ndepends = skywars, ffa_moderation"
@@ -24,9 +25,13 @@ core.register_on_mods_loaded(function()
 end)
 '@ | Set-Content "$runner/init.lua"
 Write-Output $world
-$arguments = '--server --world "{0}" --config "{0}/test.conf" --logfile "{0}/test.log"' -f $world
-$process = Start-Process -FilePath $Luanti -WindowStyle Hidden -ArgumentList $arguments -PassThru -Wait
-Get-Content "$world/test.log" -Tail 18
-if ($process.ExitCode -ne 0 -or !(Select-String -Quiet -Path "$world/test.log" -Pattern "PASS ffa_moderation")) {
-    throw "Échec des tests dans $world"
+foreach ($run in 1,2) {
+    $log = "$world/test$run.log"
+    $arguments = '--server --world "{0}" --config "{0}/test.conf" --logfile "{1}"' -f $world,$log
+    $process = Start-Process -FilePath $Luanti -WindowStyle Hidden -ArgumentList $arguments -PassThru -Wait
+    Get-Content $log -Tail 26
+    if ($process.ExitCode -ne 0 -or !(Select-String -Quiet -Path $log -Pattern "PASS ffa_moderation")) {
+        throw "Échec des tests dans $world"
+    }
 }
+if (!(Select-String -Quiet -Path $log -Pattern "PASS restart")) { throw "Redémarrage non vérifié" }

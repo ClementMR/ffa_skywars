@@ -24,7 +24,7 @@ local regular_loot = {
     {name = "3d_armor:boots_steel", chance = 0.16, max = 1},
     {name = "shields:shield_steel", chance = 0.18, max = 1},
 
-    {name = "x_obsidianmese:sword", chance = 0.001, max = 1},
+    --{name = "x_obsidianmese:sword", chance = 0.001, max = 1},
 }
 
 local mese_loot = {
@@ -82,7 +82,7 @@ local diamond_loot = {
 
     -- Lifesavers
     {name = "skywars:golden_apple", chance = 0.15, max = 2},
-    {name = "skywars:sword_shadow", chance = 0.06, max = 1},
+    {name = "skywars:sword_shadow", chance = 0.05, max = 1},
     {name = "3d_armor:helmet_shadow", chance = 0.02, max = 1},
     {name = "3d_armor:chestplate_shadow", chance = 0.01, max = 1},
     {name = "3d_armor:leggings_shadow", chance = 0.02, max = 1},
@@ -90,8 +90,8 @@ local diamond_loot = {
     {name = "shields:shield_shadow", chance = 0.02, max = 1},
     {name = "skywars:totem_of_undying", chance = 0.05, min = 2, max = 1},
 
-    {name = "ffa_halloween:broom", chance = 0.80, max = 4},
-    {name = "x_obsidianmese:sword_engraved", chance = 0.04, max = 1},
+    {name = "ffa_halloween:broom", chance = 0.50, max = 4},
+    {name = "x_obsidianmese:sword_engraved", chance = 0.001, max = 1},
 }
 
 local REGULAR_CHEST = 30

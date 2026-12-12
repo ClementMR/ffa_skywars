@@ -117,7 +117,6 @@ du monde. Les réglages des tags sont [documentés séparément](../player_chat/
 | Clé | Défaut | Effet |
 | --- | --- | --- |
 | `moderation_names` | `false` | Vérifier les pseudos avant la connexion. Auditer les comptes avant activation. |
-| `moderation_reserved` | `admin,administrator,moderator,moderateur,manager,staff` | Noms à protéger, séparés par des virgules. |
 | `moderation_name_allow` | vide | Exceptions de pseudo avec casse exacte. |
 | `moderation_ip_enabled` | `true` | Limiter les nouvelles inscriptions par adresse. |
 | `moderation_ip_max` | `5` | Nombre de comptes par adresse, de 1 à 10 000. |

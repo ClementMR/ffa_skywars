@@ -1,28 +1,17 @@
 local M = moderation
 local S = M.S
 local allowed = M.csv("name_allow")
-local reserved = M.csv("reserved", "admin,administrator,moderator,moderateur,manager,staff")
-
-local function skeleton(name)
-	return (M.normalize(name, true):gsub("[ _%-]", ""):gsub("[269]+$", ""))
-end
 
 function M.name_issue(name)
 	if allowed[name] then return end
 	local hit = M.filter(name, "name")
 	if hit and not hit.ambiguous then return hit.rule end
-	local id = skeleton(name)
-	for role in pairs(reserved) do
-		if id == skeleton(role) or skeleton(name:gsub("%d+$", "")) == skeleton(role) then
-			return "staff/" .. role
-		end
-	end
 end
 
 function M.names_prejoin(name)
 	local rule = M.name_issue(name)
 	if rule then
-		return S("Disallowed or reserved name (@1). Change your name or contact staff.", rule)
+		return S("Disallowed name (@1). Change your name or contact staff.", rule)
 	end
 end
 

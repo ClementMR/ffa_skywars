@@ -1,6 +1,7 @@
 unused_args = false
 
 globals = {
+    "ffa_moderation",
     "skywars",
     "visible_wielditem",
     "armor",

@@ -1,0 +1,38 @@
+# Modération FFA SkyWars
+
+Le jeu charge automatiquement ce mod serveur avec Luanti 5.18. Copier les réglages
+souhaités de minetest.conf.example dans le minetest.conf **du serveur**, puis redémarrer.
+Les surcharges en jeu du monde (ModStorage) priment sur ce fichier, puis viennent les
+valeurs par défaut. Retirer une surcharge puis la ligne de configuration pour les retrouver.
+Sauvegarder le monde avant installation. Aucun accès réseau requis pour le lexique.
+
+## Filtre
+
+Avec ffa_manager, `/ffa_filter chat <texte>` et `/ffa_filter name <pseudo>` indiquent
+la règle sans action. Les mots entiers sont communs. Seul name_contains autorise une
+sous-chaîne de pseudo (10 entrées, dont porn). Casse latine et cyrillique, accents
+latins courants, couleurs, répétitions, chiffres et séparateurs sont normalisés.
+Les correspondances approximatives et les mots ambigus sont signalés séparément.
+La couverture est partielle et le contexte reste à apprécier.
+
+words.json est une sélection remaniée et enrichie localement du
+[lexique de Shutterstock et des contributeurs LDNOOBW](https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/tree/5faf2ba42d7b1c0977169ec3611df25a3c08eb13),
+sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Les doublons après normalisation ne figurent que dans une langue.
+Nombre de mots par liste (toutes s'appliquent quelle que soit la langue du joueur)
+
+FR 50, EN 48, ES 34, PT 25, DE 25, IT 24, RU 38, NL 10, PL 9, SV 7, CS 9, DA 5.
+
+Dans le dossier du monde, créer ffa_words.json et redémarrer. Ce fichier reste
+indépendant des mises à jour. allow retire le terme normalisé des deux contrôles.
+
+```json
+{"add":["exempleinterdit"],"allow":["con"],"name_contains":["exemplereserve"]}
+```
+
+## Tests
+
+Depuis la racine du jeu dans PowerShell 7, lancer `./utils/test_moderation.ps1`
+(ou préciser -Luanti chemin/vers/luanti). Un monde temporaire distinct est créé
+sur l’interface locale, le serveur charge les tests Lua et s’arrête. Le script
+affiche le chemin du monde et de ses journaux. Lancer aussi `luacheck mods/ffa_moderation`.

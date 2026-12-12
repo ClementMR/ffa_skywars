@@ -177,3 +177,14 @@ Une descente franche réinitialise la mesure, y compris au-dessus du vide. Les
 exemptions communes et les privilèges fly et noclip interrompent le contrôle.
 Une chute normale ne déclenche pas de retour. Vol très bref ou lentement descendant
 et comportements entre deux mesures peuvent passer inaperçus.
+
+## Traversées
+
+ffa_mod_noclip = observe ou off. Uniquement des alertes, même après calibration.
+Le segment entre les deux positions est confronté aux boîtes de collision orientées
+de core.get_node_boxes, élargies selon la boîte du joueur, avec une marge de contact.
+Au plus 48 cellules et 64 boîtes par trajet, sans chargement de carte. On écarte les
+petites marches, les positions déjà imbriquées, les trajets trop longs, les écarts
+verticaux importants, les zones inconnues et les joueurs disposant de noclip.
+La ligne droite estimée peut couper un virage et une porte peut changer d’état
+entre deux mesures. La géométrie passée est inconnue. Vérifier en spectateur.

@@ -9,7 +9,7 @@ if ($Http) { Add-Content "$world/test.conf" "secure.http_mods = ffa_moderation`n
 Set-Content "$runner/mod.conf" "name = ffa_test`ndepends = skywars, ffa_moderation"
 @'
 local dir = core.get_modpath("ffa_moderation") .. "/tests/"
-core.register_on_mods_loaded(function()
+core.after(0, function()
 	local files = core.get_dir_list(dir, false)
 	table.sort(files)
 	assert(#files > 0)

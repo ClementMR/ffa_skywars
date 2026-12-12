@@ -60,7 +60,7 @@ function M.surround(pos, box)
 				if def.climbable or def.liquidtype ~= "none" then env.special = true end
 				if def.walkable then
 					local boxes = core.get_node_boxes("collision_box", p, node)
-					if #boxes > 32 then return end
+					if not boxes or #boxes > 32 then return end
 					for _, b in ipairs(boxes) do
 						if x+b[1] < x2 and x+b[4] > x1 and z+b[3] < z2 and z+b[6] > z1 then
 							local dy = bottom - (y+b[5])

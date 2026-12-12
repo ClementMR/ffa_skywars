@@ -16,6 +16,7 @@ ffa_mod_window (Rate window in seconds) int 4 1 60
 ffa_mod_mute (Mute duration in seconds) int 30 1 3600
 ffa_mod_page (Command page size) int 10 1 25
 ffa_mod_blacklist (Disallowed client builds) enum kick off,alert,kick
+ffa_mod_profile_delay (Seconds before rechecking a suspected automated client) int 5 2 30
 ffa_mod_vpn (VPN checks - start with alert) enum off off,alert,kick
 ffa_mod_vpn_key (Private ipapi.is key) string
 ffa_mod_vpn_ttl (VPN cache time in seconds) int 3600 60 86400

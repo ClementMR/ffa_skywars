@@ -110,8 +110,8 @@ L’absence de version forme un groupe « inconnue ». Ces déclarations sont fa
 
 ## Versions interdites
 
-Au login, kick uniquement pour une version exacte ou un identifiant unique entier
-dans X.Y.Z[-dev]-hash. Une collision, un identifiant hors format ou un mot indicatif
+Au login, kick pour une version exacte ou un identifiant unique entier dans
+X.Y.Z[-dev]-hash. Une collision, un identifiant hors format ou un mot indicatif
 déclenche seulement une alerte. Aucun ban. Une déclaration falsifiée peut tromper
 ce contrôle. Mode ffa_mod_blacklist = kick, alert ou off.
 
@@ -128,6 +128,21 @@ Le fichier clients.json conserve la licence MIT, les fichiers et la révision.
 Douze fichiers, cinq indices custom, 2 278 identifiants de 7 ou 9 chiffres hexadécimaux
 dont 318 collisions (libellés joints par |), zéro entrée invalide. Les descriptions
 sont ignorées. Les sept versions exactes fournies pour FFA ont priorité.
+
+### Détection de luanti-bot
+
+La [révision 2da1797 du client Python](https://github.com/elliott-wen/luanti-bot/blob/2da1797d4eedc5f0456181053ecf3e8f73f9fad6/luantibot/client.py)
+déclare 5.16.1 avec le protocole 48 et les formulaires 8. Le
+[client officiel 5.16.1](https://github.com/luanti-org/luanti/blob/5.16.1/src/network/networkprotocol.cpp)
+utilise les versions 52 et 10. La règle headless de clients.json exige la
+combinaison complète du script sur deux observations de la même session espacées
+de cinq secondes (ffa_mod_profile_delay). Seule l’absence de données de fenêtre
+aux deux observations en plus de cette combinaison permet une expulsion en mode
+kick. Avec une fenêtre, le staff reçoit une alerte uniquement. Le mode alert
+n’expulse jamais, off désactive aussi ce contrôle. Un changement de session,
+un rechargement de la liste ou une exception locale annulent le contrôle en cours.
+La règle ne prouve pas l’identité du logiciel. Un dérivé peut partager ce profil
+ou le changer. Aucun ban, aucune sanction sur la seule version ou un scan manuel.
 
 ## VPN et proxys
 

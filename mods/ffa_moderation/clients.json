@@ -27,6 +27,13 @@
     "5.4.0--dragonfire": "waspsaliva",
     "5.9.0-cloakv4": "Cloakv4 (5.9.0)"
   },
+  "headless": {
+    "name": "luanti-bot",
+    "source": "https://github.com/elliott-wen/luanti-bot/blob/2da1797d4eedc5f0456181053ecf3e8f73f9fad6/luantibot/client.py",
+    "version": "5.16.1",
+    "protocol": 48,
+    "formspec": 8
+  },
   "hints": [
     "cloak",
     "cloakv2",

@@ -58,6 +58,12 @@ const sourceInfo = {
     url: "https://github.com/mt-mods/beowulf", revision, files,
     license: readFileSync(join(source, "LICENSE"), "utf8").replaceAll("\r\n","\n")
 }
-const data = {source: sourceInfo, exact, hints: [...hints].sort(), builds}
+// This client claims an official version. Never add that version to "exact".
+const headless = {
+    name: "luanti-bot",
+    source: "https://github.com/elliott-wen/luanti-bot/blob/2da1797d4eedc5f0456181053ecf3e8f73f9fad6/luantibot/client.py",
+    version: "5.16.1", protocol: 48, formspec: 8
+}
+const data = {source: sourceInfo, exact, headless, hints: [...hints].sort(), builds}
 writeFileSync(output, JSON.stringify(data, null, 2) + "\n")
 console.log({files:files.length, builds:ids.size, hints:hints.size, collisions, invalid})

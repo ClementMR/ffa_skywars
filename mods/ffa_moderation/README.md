@@ -103,3 +103,24 @@ sans sanction. `contains <texte>` cherche littéralement sans tenir compte de la
 Ajouter ` #2` pour la deuxième page de ces trois recherches. Réservé à ffa_manager.
 Le dernier protocole observé pour chaque couple est indépendant de version_string.
 L’absence de version forme un groupe « inconnue ». Ces déclarations sont falsifiables.
+
+## Versions interdites
+
+Au login, kick uniquement pour une version exacte ou un identifiant unique entier
+dans X.Y.Z[-dev]-hash. Une collision, un identifiant hors format ou un mot indicatif
+déclenche seulement une alerte. Aucun ban. Une déclaration falsifiée peut tromper
+ce contrôle. Mode ffa_mod_blacklist = kick, alert ou off.
+
+Avec ffa_manager, `/ffa_blacklist list [page]` et `check <version>` sont informatifs.
+Ajouter ffa_config pour `add <version-sans-espace> <libellé>`, `remove <version>`
+(exception exacte persistante, répéter pour restaurer la règle fournie) et `reload`.
+Les modifications par monde priment sur le fichier et survivent au rechargement.
+Un fichier rejeté laisse la liste en mémoire intacte.
+
+Depuis la racine, Node 18+ et Git, exécuter hors ligne
+`node utils/import_clients.mjs chemin/vers/beowulf [sortie]` sur une copie propre de
+[Beowulf ba18fec](https://github.com/mt-mods/beowulf/tree/ba18fecd7f3c7ecd01d59b33ec60543064b9675a/hashes).
+Le fichier clients.json conserve la licence MIT, les fichiers et la révision.
+Douze fichiers, cinq indices custom, 2 278 identifiants de 7 ou 9 chiffres hexadécimaux
+dont 318 collisions (libellés joints par |), zéro entrée invalide. Les descriptions
+sont ignorées. Les sept versions exactes fournies pour FFA ont priorité.

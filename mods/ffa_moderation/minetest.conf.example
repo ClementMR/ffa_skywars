@@ -15,3 +15,4 @@ ffa_mod_rate = 6
 ffa_mod_window = 4
 ffa_mod_mute = 30
 ffa_mod_page = 10
+ffa_mod_blacklist = kick

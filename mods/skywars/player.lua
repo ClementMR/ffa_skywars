@@ -31,8 +31,8 @@ core.register_on_joinplayer(function(player)
     core.after(0.1, skywars.teleport_player, player)
 
     -- Override the hotbar
-    player:hud_set_hotbar_itemcount(9)
-    player:hud_set_hotbar_image("gui_hotbar_9_slots.png")
+    player:hud_set_hotbar_itemcount(8)
+    player:hud_set_hotbar_image("gui_hotbar.png")
 
     if core.is_creative_enabled(player:get_player_name()) then
         return

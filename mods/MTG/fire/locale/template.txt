@@ -2,3 +2,8 @@
 Fire=
 Permanent Fire=
 Flint and Steel=
+
+Purple Fire=
+Blue Fire=
+Permanent Purple Fire=
+Permanent Blue Fire=

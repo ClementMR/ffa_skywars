@@ -23,137 +23,76 @@ end
 -- Items
 --
 
--- Flood flame function
-local function flood_flame(pos, _, newnode)
-	-- Play flame extinguish sound if liquid is not an 'igniter'
-	if core.get_item_group(newnode.name, "igniter") == 0 then
-		core.sound_play("fire_extinguish_flame",
-			{pos = pos, max_hear_distance = 16, gain = 0.15}, true)
+local flames = {
+	{"basic", "basic", S("Fire"), "fire_basic_flame_animated.png", 1},
+	{"purple", "purple", S("Purple Fire"), "fire_purple_flame_animated.png", 1},
+	{"blue", "blue", S("Blue Fire"), "fire_blue_flame_animated.png", 1},
+
+	{"basic", "permanent", S("Permanent Fire"), "fire_basic_flame_animated.png"},
+	{"purple", "permanent_purple", S("Permanent Purple Fire"), "fire_purple_flame_animated.png"},
+	{"blue", "permanent_blue", S("Permanent Blue Fire"), "fire_blue_flame_animated.png"}
+}
+
+for _, row in ipairs(flames) do
+	local fire_node = {
+		description = row[3],
+		inventory_image = ("fire_%s_flame.png"):format(row[1]),
+		drawtype = "firelike",
+		tiles = {{
+			name = row[4],
+			animation = {
+				type = "vertical_frames",
+				aspect_w = 16,
+				aspect_h = 16,
+				length = 1
+			}}
+		},
+		groups = {fire = 1, unbreakable = 1, igniter = 2},
+		paramtype = "light",
+		buildable_to = true,
+		floodable = true,
+		pointable = true,
+		light_source = 13,
+		walkable = false,
+		sunlight_propagates = true,
+		pointable = true,
+		damage_per_second = 4,
+		drop = "",
+	}
+
+	if row[5] then
+		fire_node.groups = {fire = 1, dig_immediate = 3, igniter = 2}
+
+		fire_node.on_construct = function(pos)
+			core.get_node_timer(pos):start(math.random(30, 60))
+		end
+
+		fire_node.on_timer = function(pos)
+			if not core.find_node_near(pos, 1, {"group:flammable"}) then
+				core.remove_node(pos)
+				return
+			end
+			return true
+		end
+
+		fire_node.on_flood = function(pos, _, newnode)
+			-- Play flame extinguish sound if liquid is not an 'igniter'
+			if core.get_item_group(newnode.name, "igniter") == 0 then
+				core.sound_play("fire_extinguish_flame",
+					{pos = pos, max_hear_distance = 16, gain = 0.15}, true)
+			end
+			-- Remove the flame
+			return false
+		end
+	else
+		fire_node.buildable_to = false
+		fire_node.floodable = false
+		fire_node.groups = {fire = 1, unbreakable = 1, igniter = 2}
+		fire_node.on_blast = function(pos, intensity) return end
 	end
-	-- Remove the flame
-	return false
+
+	core.register_node(("fire:%s_flame"):format(row[2]), fire_node)
 end
-
--- Flame nodes
-local fire_node = {
-	drawtype = "firelike",
-	tiles = {{
-		name = "fire_basic_flame_animated.png",
-		animation = {
-			type = "vertical_frames",
-			aspect_w = 16,
-			aspect_h = 16,
-			length = 1
-		}}
-	},
-	inventory_image = "fire_basic_flame.png",
-	paramtype = "light",
-	light_source = 13,
-	walkable = false,
-	sunlight_propagates = true,
-	pointable = true,
-	damage_per_second = 4,
-	groups = {fire = 1},
-	drop = "",
-}
-
--- Basic flame node
-local flame_fire_node = table.copy(fire_node)
-flame_fire_node.description = S("Fire")
-flame_fire_node.pointable = false
-flame_fire_node.buildable_to = true
-flame_fire_node.floodable = true
-flame_fire_node.groups = {fire = 1, dig_immediate = 3, igniter = 2}
-flame_fire_node.on_timer = function(pos)
-	if not core.find_node_near(pos, 1, {"group:flammable"}) then
-		core.remove_node(pos)
-		return
-	end
-	-- Restart timer
-	return true
-end
-flame_fire_node.on_construct = function(pos)
-	core.get_node_timer(pos):start(math.random(3, 6))
-end
-flame_fire_node.on_flood = flood_flame
-
--- Permanent flame node
-local permanent_fire_node = table.copy(fire_node)
-permanent_fire_node.description = S("Permanent Fire")
-permanent_fire_node.on_blast = function() return end
-
-core.register_node("fire:basic_flame", flame_fire_node)
-core.register_node("fire:permanent_flame", permanent_fire_node)
-
---
---- BLUE FIRE
---
-
-local blue_fire_node = table.copy(flame_fire_node)
-blue_fire_node.description = S("Blue Fire")
-blue_fire_node.inventory_image = "fire_blue_flame.png"
-
-blue_fire_node.tiles = {{
-	name = "fire_blue_flame_animated.png",
-	animation = {
-		type = "vertical_frames",
-		aspect_w = 16,
-		aspect_h = 16,
-		length = 1
-	}}
-}
-
-local permanent_blue_fire_node = table.copy(permanent_fire_node)
-permanent_blue_fire_node.description = S("Permanent Blue Fire")
-permanent_blue_fire_node.inventory_image = "fire_blue_flame.png"
-
-permanent_blue_fire_node.tiles = {{
-	name = "fire_blue_flame_animated.png",
-	animation = {
-		type = "vertical_frames",
-		aspect_w = 16,
-		aspect_h = 16,
-		length = 1
-	}}
-}
-
-core.register_node("fire:blue_flame", blue_fire_node)
-core.register_node("fire:permanent_blue_flame", permanent_blue_fire_node)
-
---
---- PURPLE FIRE
---
-
-local purple_fire_node = table.copy(flame_fire_node)
-purple_fire_node.description = S("Purple Fire")
-purple_fire_node.inventory_image = "fire_purple_flame.png"
-
-purple_fire_node.tiles = {{
-	name = "fire_purple_flame_animated.png",
-	animation = {
-		type = "vertical_frames",
-		aspect_w = 16,
-		aspect_h = 16,
-		length = 1
-	}}
-}
-
-local permanent_purple_fire_node = table.copy(permanent_fire_node)
-permanent_purple_fire_node.description = S("Permanent Purple Fire")
-permanent_purple_fire_node.inventory_image = "fire_purple_flame.png"
-
-permanent_purple_fire_node.tiles = {{
-	name = "fire_purple_flame_animated.png",
-	animation = {
-		type = "vertical_frames",
-		aspect_w = 16,
-		aspect_h = 16,
-		length = 1
-	}}
-}
-
-core.register_node("fire:purple_flame", purple_fire_node)
-core.register_node("fire:permanent_purple_flame", permanent_purple_fire_node)
 
 -- Flint and Steel
 core.register_tool("fire:flint_and_steel", {
@@ -185,7 +124,7 @@ core.register_tool("fire:flint_and_steel", {
 					return
 				end
 
-				core.set_node(pointed_thing.above, {name = "fire:purple_flame"})
+				core.set_node(pointed_thing.above, {name = "fire:basic_flame"})
 			end
 		end
 		if not core.is_creative_enabled(player_name) then
@@ -215,14 +154,14 @@ core.register_craft({
 core.override_item("default:coalblock", {
 	after_destruct = function(pos)
 		pos.y = pos.y + 1
-		if core.get_node(pos).name == "fire:permanent_purple_flame" then
+		if core.get_node(pos).name == "fire:permanent_flame" then
 			core.remove_node(pos)
 		end
 	end,
 	on_ignite = function(pos)
 		local flame_pos = {x = pos.x, y = pos.y + 1, z = pos.z}
 		if core.get_node(flame_pos).name == "air" then
-			core.set_node(flame_pos, {name = "fire:permanent_purple_flame"})
+			core.set_node(flame_pos, {name = "fire:permanent_flame"})
 		end
 	end
 })
@@ -256,11 +195,10 @@ if flame_sound then
 			{
 				"fire:basic_flame",
 				"fire:blue_flame",
-				"fire:purple_flame",
+				"fire:purple_flame"
 			})
 		-- Total number of flames in radius
-		local flames = (num["fire:basic_flame"] or 0) +
-			(num["fire:blue_flame"] or 0) + (num["fire:purple_flame"] or 0)
+		local flames = (num["fire:basic_flame"] or 0) + (num["fire:blue_flame"] or 0) + (num["fire:purple_flame"] or 0)
 		-- Stop previous sound
 		if handles[player_name] then
 			core.sound_stop(handles[player_name])
@@ -350,8 +288,8 @@ if fire_enabled then
 		label = "Ignite flame",
 		nodenames = {"group:flammable"},
 		neighbors = {"group:igniter"},
-		interval = 3,
-		chance = 3,
+		interval = 7,
+		chance = 4,
 		catch_up = false,
 		action = function(pos, node)
 			local p = core.find_node_near(pos, 1, {"air"})
@@ -376,7 +314,7 @@ if fire_enabled then
 			"fire:purple_flame"
 		},
 		neighbors = "group:flammable",
-		interval = 2,
+		interval = 5,
 		chance = 4,
 		catch_up = false,
 		action = function(pos)

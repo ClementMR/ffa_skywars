@@ -105,7 +105,7 @@ armor:register_armor("shields:shield_shadow", {
 	damage_groups = {cracky=1, snappy=1, choppy=1, level=3},
 	reciprocate_damage = true,
 	on_damage = function(player, index, stack)
-		play_sound_effect(player, "default_break_glass")
+		play_sound_effect(player, "default_glass_footstep")
 	end,
 	on_destroy = function(player, index, stack)
 		play_sound_effect(player, "default_break_glass")

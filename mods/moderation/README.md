@@ -120,7 +120,7 @@ du monde. Les réglages des tags sont [documentés séparément](../player_chat/
 | `moderation_name_allow` | vide | Exceptions de pseudo avec casse exacte. |
 | `moderation_ip_enabled` | `true` | Limiter les nouvelles inscriptions par adresse. |
 | `moderation_ip_max` | `5` | Nombre de comptes par adresse, de 1 à 10 000. |
-| `moderation_reservation` | `90` | Délai de libération d’une place en attente d’authentification. |
+| `moderation_reservation` | `90` | Durée de suivi en mémoire d’une tentative en secondes, de 10 à 600. Aucune place réservée. |
 
 ### Réglages du chat public
 
@@ -282,19 +282,44 @@ Les imitations sont limitées aux noms réservés normalisés et suffixes numér
 
 ## Inscriptions
 
-Limite active de cinq inscriptions distinctes par adresse IPv4 ou IPv6 complète.
-Les IPv4 mappées en IPv6 comptent comme IPv4. Les comptes existants passent toujours,
-même avec une autre IP. Aucun rattrapage pour les inscriptions antérieures ou faites
-pendant la désactivation. L’adresse de création est indexée par SHA-256 salé par monde,
-avec les pseudos associés, pendant la vie du quota. Le sel est dans le monde, protéger
-ses sauvegardes. Une IP dynamique ou partagée peut exiger une exception.
+La limite par défaut est de cinq comptes par adresse IPv4 ou IPv6 complète.
+Une adresse IPv4 mappée en IPv6 utilise le même compteur que l’IPv4.
+Les comptes déjà admis peuvent se reconnecter, même depuis une autre adresse
+ou après une baisse du plafond. Les inscriptions antérieures à l’installation
+ou effectuées pendant la désactivation du contrôle ne sont pas ajoutées.
 
-Une réservation en mémoire précède l’authentification. Seul on_authplayer réussi
-avec get_auth renseigné valide l’association. Échec et délai libèrent la place.
-Luanti ne donne ni identifiant de tentative ni veto lors de create_auth. Un autre mod
-refusant après nous peut immobiliser une place jusqu’au délai. Une authentification
-plus lente que le délai, une création hors connexion ou un backend sans get_auth
-synchrone peut échapper au décompte. Ajuster le délai en conséquence.
+| Événement | Effet sur le compteur |
+| --- | --- |
+| Clic sur connexion avec un pseudo inconnu, tentative abandonnée ou mot de passe refusé | Aucun. Les tentatives en cours ne réservent aucune place. |
+| Authentification réussie d’un nouveau compte présent dans le stockage de Luanti | Une place sur l’adresse d’inscription, une seule fois. |
+| Nouvelle inscription alors que le plafond est atteint | Refus avec la liste alphabétique des comptes admis sur cette adresse. |
+
+Exemple de refus avec un plafond de trois comptes.
+
+```text
+Limit of 3 accounts for this address. Contact an administrator.
+Accounts: ac1, ac2, ac3
+```
+
+**Adresse partagée.** Une personne qui tente une inscription depuis cette
+adresse peut lire les pseudos avant authentification, y compris sur un réseau
+collectif ou une IP réattribuée. Le message ne précise ni l’adresse ni les
+sessions actives. Les associations sont indexées par SHA-256 avec un sel
+propre au monde. Protéger la sauvegarde qui contient le sel et les pseudos.
+
+Luanti indique au mod le résultat de l’authentification et ne transmet pas le
+bouton choisi. Un client qui crée réellement un compte lors de la connexion
+consomme donc une place. Le suivi en mémoire expire après
+`moderation_reservation` secondes. Une authentification plus lente, une création
+hors connexion ou un stockage qui retourne le compte en différé peuvent échapper
+au décompte.
+
+Si deux inscriptions se disputent la dernière place, le serveur vérifie de nouveau
+la limite après authentification. Le premier compte confirmé est admis. Luanti
+peut déjà avoir créé le second compte à ce stade. Le mod conserve son adresse
+d’origine sous forme d’empreinte et refuse son entrée sans supprimer ses
+identifiants. Augmenter le plafond de cette adresse puis se reconnecter pour
+l’admettre. Une autre adresse ne reçoit pas la liste de l’adresse d’origine.
 
 Exiger ensemble moderation_config et moderation_ip pour `/iplimit status|on|off`,
 `set <1..10000>`, `allow <ip> <nombre|unlimited>`, `remove <ip>` et `check <ip>`.

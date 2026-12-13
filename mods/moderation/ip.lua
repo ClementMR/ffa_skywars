@@ -71,51 +71,104 @@ local function count(t)
 	return n
 end
 
-local pending = {}
+-- Prejoin happens even when a client only asks whether the name exists.
+-- Candidates identify possible first logins but never occupy a quota slot.
+local candidates = {}
 local timeout = M.number("reservation", 90, 10, 600)
 local function config()
 	return M.read("ip_mode", M.enabled("ip_enabled", true) and "on" or "off"),
 		M.read("ip_max", math.floor(M.number("ip_max", 5, 1, 10000)))
 end
 
+local function check_limit(name, key, default, same_address)
+	local accounts = M.read("accounts:" .. key, {})
+	local limit = M.read("limit:" .. key, default)
+	if accounts[name] or limit == "unlimited" or count(accounts) < limit then
+		return nil, accounts
+	end
+	if not same_address then return S("Registration limit reached. Contact an administrator.") end
+	local names = {}
+	for account in pairs(accounts) do names[#names + 1] = account end
+	table.sort(names)
+	return S("Limit of @1 accounts for this address. Contact an administrator.", limit)
+		.. "\n" .. S("Accounts: @1", table.concat(names, ", "))
+end
+
 function M.ip_prejoin(name, address)
 	local mode, limit = config()
-	if mode == "off" or core.get_auth_handler().get_auth(name) then return end
+	if mode == "off" then return end
+	local exists = core.get_auth_handler().get_auth(name)
+	local waiting = M.read("ip_wait:" .. name)
+	if exists and not waiting then
+		candidates[name] = nil
+		return
+	end
 	local ip = M.ip(address)
 	if not ip then return S("Invalid address.") end
 	local key = M.ip_key(ip)
-	local accounts = M.read("accounts:" .. key, {})
-	local queue = pending[key] or {}
-	if queue[name] then return end
-	limit = M.read("limit:" .. key, limit)
-	if limit ~= "unlimited" and not accounts[name] and count(accounts) + count(queue) >= limit then
-		return S("Limit of @1 accounts for this address. Contact an administrator.", limit)
-	end
+	local origin = exists and waiting or key
+	local denial = check_limit(name, origin, limit, origin == key)
+	if denial then return denial end
+	if exists then return end
+
+	local attempts = candidates[name] or {}
 	local ticket = {}
-	queue[name], pending[key] = ticket, queue
+	attempts[key], candidates[name] = ticket, attempts
 	core.after(timeout, function()
-		if queue[name] == ticket then queue[name] = nil end
-		if pending[key] == queue and not next(queue) then pending[key] = nil end
+		if attempts[key] == ticket then attempts[key] = nil end
+		if candidates[name] == attempts and not next(attempts) then candidates[name] = nil end
 	end)
+end
+
+-- Two registrations can pass prejoin with only one free slot. Luanti
+-- has already created the second login at this point. Keep it out of the
+-- admitted set until its original address has room, without deleting it.
+local function admit(name, origin, current)
+	local wait_key = "ip_wait:" .. name
+	local mode, limit = config()
+	if mode == "on" then
+		local denial, accounts = check_limit(name, origin, limit, origin == current)
+		if denial then
+			M.write(wait_key, origin)
+			return denial
+		end
+		accounts[name] = true
+		M.write("accounts:" .. origin, accounts)
+	end
+	M.write(wait_key)
 end
 
 function M.ip_auth(name, address, success)
 	local ip = M.ip(address)
 	if not ip then return end
 	local key = M.ip_key(ip)
-	local queue = pending[key]
-	if not queue or not queue[name] then return end
-	queue[name] = nil
-	if not next(queue) then pending[key] = nil end
-	if success and core.get_auth_handler().get_auth(name) then
-		local accounts = M.read("accounts:" .. key, {})
-		accounts[name] = true
-		M.write("accounts:" .. key, accounts)
+	local attempts = candidates[name]
+	local candidate = attempts and attempts[key]
+	if candidate then
+		attempts[key] = nil
+		if not next(attempts) then candidates[name] = nil end
 	end
+	if not success then return end
+	candidates[name] = nil
+	local origin = candidate and key or M.read("ip_wait:" .. name)
+	if not origin then return end
+	if not core.get_auth_handler().get_auth(name) then return end
+	admit(name, origin, key)
+end
+
+function M.ip_join(player)
+	local name = player:get_player_name()
+	local waiting = M.read("ip_wait:" .. name)
+	if not waiting then return end
+	local info = core.get_player_information(name)
+	local ip = info and M.ip(info.address)
+	local denial = admit(name, waiting, ip and M.ip_key(ip))
+	if denial then core.kick_player(name, denial) end
 end
 
 core.register_on_prejoinplayer(M.ip_prejoin)
 core.register_on_authplayer(M.ip_auth)
+core.register_on_joinplayer(M.ip_join)
 
 local function number(s)
 	local n = tonumber(s)
@@ -143,8 +196,8 @@ core.register_chatcommand("iplimit", {
 			M.write("limit:" .. key)
 		elseif cmd == "check" and key and value == "" then
 			local _, limit = config()
-			return true, S("@1 accounts, @2 reservations, limit @3", count(M.read("accounts:" .. key, {})),
-				count(pending[key] or {}), M.read("limit:" .. key, limit))
+			return true, S("@1 accounts, limit @2", count(M.read("accounts:" .. key, {})),
+				M.read("limit:" .. key, limit))
 		elseif param ~= "status" then
 			return false, S("Invalid arguments. See /help iplimit.")
 		end

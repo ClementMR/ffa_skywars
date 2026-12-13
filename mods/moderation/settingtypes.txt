@@ -3,7 +3,7 @@ moderation_reserved (Reserved names) string admin,administrator,moderator,modera
 moderation_name_allow (Exact name exceptions) string
 moderation_ip_enabled (Limit new accounts) bool true
 moderation_ip_max (Distinct accounts per IP) int 5 1 10000
-moderation_reservation (Reservation timeout in seconds) int 90 10 600
+moderation_reservation (Seconds to track a possible registration without reserving a slot) int 90 10 600
 moderation_chat (Moderate public chat) bool true
 moderation_strikes (Strikes before suspension) int 3 1 100
 moderation_period (Strike window in seconds) int 604800 1 31536000

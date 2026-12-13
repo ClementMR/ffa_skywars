@@ -5,6 +5,8 @@ local special_items = {}
 skywars.whitelist = {
     "tnt:tnt",
     "fire:basic_flame",
+	"fire:blue_flame",
+	"fire:purple_flame",
     "xdecor:baricade",
     "xdecor:cobweb",
 	"default:apple",
